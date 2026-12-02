@@ -64,8 +64,23 @@
   .subtitle {
     color: #6b6258;
     font-size: 16px;
-    margin: 0 0 40px;
+    margin: 0 0 20px;
     max-width: 560px;
+  }
+  .intro {
+    font-size: 15px;
+    color: #4a4339;
+    margin: 0 0 40px;
+    max-width: 600px;
+    padding: 18px 20px;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+  }
+  .intro a {
+    color: var(--accent);
+    font-weight: 600;
+    text-decoration: underline;
   }
   .grid {
     display: grid;
@@ -127,6 +142,7 @@
 <div class="wrap">
   <h1 id="h1"></h1>
   <p class="subtitle" id="subtitle"></p>
+  <p class="intro" id="intro"></p>
 
   <div class="grid" id="grid"></div>
 
@@ -165,12 +181,14 @@ const page = {
   en: {
     h1: "Which pattern are you actually running?",
     subtitle: "Eight short, free self-reflection quizzes — one per book. No right answers, no scores to chase, just a clearer look at a pattern you already live.",
+    intro: "Bart Schaap writes short, practical books on the psychology of change — self-help, sales, and leadership — drawing on 40 years in psychotherapy, NLP, and coaching practice. Each quiz below is a free companion to one of those books: take whichever one sounds like your current moment, no email required, no pitch. See the full book series on <a href=\"https://www.amazon.com/author/bartjschaap\" target=\"_blank\" rel=\"noopener\">Amazon</a>.",
     cta: "Take the quiz →",
     byline: "Free self-reflection quizzes by Bart Schaap, drawing on his background in psychotherapy, NLP, and 40 years of coaching practice."
   },
   nl: {
     h1: "Welk patroon speel jij eigenlijk af?",
     subtitle: "Acht korte, gratis zelfreflectie-quizzes — één per boek. Geen goed of fout, geen score om te jagen, alleen een helderder beeld van een patroon dat je al leeft.",
+    intro: "Bart Schaap schrijft korte, praktische boeken over de psychologie van verandering — zelfhulp, verkoop en leiderschap — gebaseerd op 40 jaar ervaring in psychotherapie, NLP en coaching. Elke quiz hieronder is een gratis aanvulling op een van die boeken: doe de quiz die het meest aansluit bij jouw huidige moment, geen e-mail nodig, geen verkooppraatje. Bekijk de hele boekenserie op <a href=\"https://www.amazon.com/author/bartjschaap\" target=\"_blank\" rel=\"noopener\">Amazon</a>.",
     cta: "Doe de quiz →",
     byline: "Gratis zelfreflectie-quizzes van Bart Schaap, gebaseerd op zijn achtergrond in psychotherapie, NLP en 40 jaar coachingspraktijk."
   }
@@ -182,6 +200,7 @@ function setLang(l) {
   const p = page[l];
   document.getElementById("h1").textContent = p.h1;
   document.getElementById("subtitle").textContent = p.subtitle;
+  document.getElementById("intro").innerHTML = p.intro;
   document.getElementById("byline").textContent = p.byline;
 
   const grid = document.getElementById("grid");
