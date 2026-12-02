@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>What Do You Do When Fear Takes the Wheel?</title>
+<style>
+  :root {
+    --cream: #FAF6EF;
+    --ink: #2B2420;
+    --accent: #35506B;
+    --accent-soft: #AFC2D4;
+    --line: #DDE4EA;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--cream);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    line-height: 1.55;
+  }
+  .wrap {
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 48px 24px 80px;
+  }
+  h1, h2 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-weight: normal;
+    line-height: 1.25;
+  }
+  h1 { font-size: 28px; margin: 0 0 8px; }
+  h2 { font-size: 22px; margin: 0 0 16px; }
+  .subtitle {
+    color: #6b6258;
+    font-size: 15px;
+    margin: 0 0 36px;
+  }
+  .lang-toggle-row {
+    display: flex;
+    justify-content: flex-end;
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 20px 24px 0;
+  }
+  .lang-toggle {
+    font-size: 14px;
+    display: inline-flex;
+    gap: 4px;
+    background: var(--cream);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    padding: 4px;
+  }
+  .lang-toggle button {
+    background: none;
+    border: none;
+    color: var(--ink);
+    padding: 8px 18px;
+    border-radius: 16px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .lang-toggle button.active {
+    background: var(--accent);
+    color: #fff;
+  }
+  .progress {
+    height: 4px;
+    background: var(--line);
+    border-radius: 2px;
+    overflow: hidden;
+    margin-bottom: 32px;
+  }
+  .progress-bar {
+    height: 100%;
+    background: var(--accent);
+    width: 12.5%;
+    transition: width 0.3s ease;
+  }
+  .card {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 32px 28px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+  }
+  .q-count {
+    font-size: 13px;
+    color: var(--accent);
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  .options {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 24px;
+  }
+  .option {
+    text-align: left;
+    background: var(--cream);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 14px 16px;
+    font-size: 15px;
+    cursor: pointer;
+    color: var(--ink);
+    transition: border-color 0.15s, background 0.15s;
+  }
+  .option:hover {
+    border-color: var(--accent-soft);
+    background: #fff;
+  }
+  .nav {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 24px;
+    font-size: 14px;
+  }
+  .nav button {
+    background: none;
+    border: none;
+    color: #8a8178;
+    cursor: pointer;
+    font-size: 14px;
+    padding: 4px 0;
+  }
+  .nav button:disabled {
+    opacity: 0;
+    cursor: default;
+  }
+  .result-tag {
+    display: inline-block;
+    font-size: 13px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+  .result-desc {
+    font-size: 16px;
+    margin-bottom: 24px;
+  }
+  .book-nudge {
+    background: var(--cream);
+    border-left: 3px solid var(--accent);
+    padding: 16px 18px;
+    border-radius: 0 10px 10px 0;
+    font-size: 14px;
+    color: #4a4339;
+  }
+  .book-nudge strong {
+    color: var(--ink);
+  }
+  .restart {
+    margin-top: 28px;
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    padding: 12px 22px;
+    border-radius: 10px;
+    font-size: 14px;
+    cursor: pointer;
+  }
+  .restart:hover { opacity: 0.9; }
+  .hidden { display: none; }
+  .landing-copy {
+    font-size: 16px;
+    margin: 0 0 20px;
+  }
+  .landing-copy:last-of-type { margin-bottom: 28px; }
+  .book-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 28px;
+  }
+  .book-chip {
+    font-size: 13px;
+    background: var(--cream);
+    border: 1px solid var(--line);
+    padding: 8px 14px;
+    border-radius: 8px;
+    color: #4a4339;
+  }
+  .start-btn {
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    padding: 14px 26px;
+    border-radius: 10px;
+    font-size: 15px;
+    cursor: pointer;
+  }
+  .start-btn:hover { opacity: 0.9; }
+  .byline {
+    font-size: 13px;
+    color: #8a8178;
+    margin-top: 24px;
+  }
+  .print-btn {
+    margin-top: 28px;
+    margin-right: 10px;
+    background: #fff;
+    color: var(--accent);
+    border: 1px solid var(--accent);
+    padding: 12px 22px;
+    border-radius: 10px;
+    font-size: 14px;
+    cursor: pointer;
+  }
+  .print-btn:hover { background: var(--cream); }
+  .print-only { display: none; }
+  @media print {
+    .lang-toggle-row, #progress-wrap, #landing-card, #quiz-card, .print-btn, .restart { display: none !important; }
+    body { background: #fff; }
+    .wrap { padding: 20px; max-width: 100%; }
+    .card { border: none; box-shadow: none; padding: 0; }
+    .print-only { display: block; }
+    .print-header {
+      font-size: 13px;
+      color: #6b6258;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 4px;
+    }
+    .print-byline {
+      margin-top: 24px;
+      font-size: 12px;
+      color: #6b6258;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="lang-toggle-row">
+<div class="lang-toggle">
+  <button id="lang-en" class="active" onclick="setLang('en')">EN</button>
+  <button id="lang-nl" onclick="setLang('nl')">NL</button>
+</div>
+</div>
+
+<div class="wrap">
+  <h1 id="title"></h1>
+  <p class="subtitle" id="subtitle"></p>
+
+  <div class="card" id="landing-card">
+    <p class="landing-copy" id="landing-p1"></p>
+    <p class="landing-copy" id="landing-p2"></p>
+    <div class="book-row">
+      <span class="book-chip" id="book-chip-1"></span>
+      <span class="book-chip" id="book-chip-2"></span>
+    </div>
+    <button class="start-btn" id="start-btn" onclick="startQuiz()"></button>
+    <p class="byline" id="byline"></p>
+  </div>
+
+  <div class="progress hidden" id="progress-wrap"><div class="progress-bar" id="progress-bar"></div></div>
+
+  <div class="card hidden" id="quiz-card">
+    <div class="q-count" id="q-count"></div>
+    <h2 id="q-text"></h2>
+    <div class="options" id="q-options"></div>
+    <div class="nav">
+      <button id="btn-back" onclick="goBack()">&larr; <span id="back-label"></span></button>
+      <span></span>
+    </div>
+  </div>
+
+  <div class="card hidden" id="result-card">
+    <p class="print-only print-header" id="print-header"></p>
+    <div class="result-tag" id="result-tag"></div>
+    <h2 id="result-title"></h2>
+    <p class="result-desc" id="result-desc"></p>
+    <div class="book-nudge" id="result-nudge"></div>
+    <button class="restart" id="restart-btn" onclick="restart()"></button>
+    <button class="print-btn" id="print-btn" onclick="window.print()"></button>
+    <p class="print-only print-byline" id="print-byline"></p>
+  </div>
+</div>
+
+<script>
+const content = {
+  en: {
+    title: "What Do You Do When Fear Takes the Wheel?",
+    subtitle: "Eight quick moments. No right answers — just the way fear already shows up for you.",
+    backLabel: "back",
+    restartLabel: "Take it again",
+    landingP1: "Fear rarely shouts. Usually it sounds reasonable — \"just thinking it through,\" \"just being careful,\" \"just keeping the peace.\" Underneath, it's the same old alarm system, just wearing a different disguise depending on who you are.",
+    landingP2: "Answer eight quick, everyday moments and find out which disguise fear usually wears for you — plus which part of the book Angst en Vertrouwen speaks most directly to your pattern.",
+    bookChip1: "📖 De Innerlijke Terugkeer: Angst en Vertrouwen",
+    bookChip2: "📖 Fear and Trust — the way back to inner peace",
+    startLabel: "Start the quiz →",
+    byline: "A short exercise from Bart Schaap, drawing on his work on fear, safety, and trust.",
+    printLabel: "Print my result",
+    questionCount: n => `Question ${n} of 8`,
+    questions: [
+      {
+        text: "A big opportunity finally lands in your lap — the role, the project, the chance you've wanted for years. Your first move?",
+        options: [
+          {l:"A", t:"Ask for \"a little more time to think it over\" — and probably another week after that."},
+          {l:"B", t:"Start listing everything that could go wrong before you'll even say yes."},
+          {l:"C", t:"Wonder what everyone else would think, and let that steer your answer."},
+          {l:"D", t:"Feel the nerves, take a breath, and say yes anyway — one step at a time."}
+        ]
+      },
+      {
+        text: "Someone you care about starts opening up more than usual, wanting more closeness. You...",
+        options: [
+          {l:"B", t:"Quietly start managing how much time and access they get, just to keep it manageable."},
+          {l:"C", t:"Change the subject, keep it light — safer for both of you, you tell yourself."},
+          {l:"D", t:"Stay one sentence longer than feels comfortable, and let them in a little."},
+          {l:"A", t:"Spend the next hour replaying the conversation, wondering what it actually meant."}
+        ]
+      },
+      {
+        text: "You need to send a message that might get a difficult reply. Before you hit send, you...",
+        options: [
+          {l:"C", t:"Soften it until it barely says what you actually mean."},
+          {l:"D", t:"Write it once, read it back, and send it."},
+          {l:"A", t:"Rewrite it three times, then sit on it a little longer."},
+          {l:"B", t:"Draft a reply to every possible response before you'll send the first one."}
+        ]
+      },
+      {
+        text: "A friend asks for a favor you genuinely don't have room for. You...",
+        options: [
+          {l:"D", t:"Give a plain, kind no, and leave it there."},
+          {l:"A", t:"Spend the day running the \"what if they're upset with me\" scenario."},
+          {l:"B", t:"Say yes, then quietly figure out how to minimize what it actually costs you."},
+          {l:"C", t:"Say yes right away — saying no feels worse than being stretched thin."}
+        ]
+      },
+      {
+        text: "You're about to make a decision with no one around to confirm it's the right one — what to buy, which plan to pick. You...",
+        options: [
+          {l:"A", t:"Keep researching, make another list, and somehow never quite land on an answer."},
+          {l:"B", t:"Decide, then double- and triple-check the decision for days afterward."},
+          {l:"C", t:"Text someone and let their answer quietly become yours."},
+          {l:"D", t:"Decide once, trust your own read, and move on."}
+        ]
+      },
+      {
+        text: "It's time to ask for more — a raise, a higher rate, a bigger ask. Your instinct is to...",
+        options: [
+          {l:"B", t:"Build an airtight case that covers every possible objection before you'll even bring it up."},
+          {l:"C", t:"Let it go — raising it feels like it'll come across as greedy."},
+          {l:"D", t:"Breathe, state the number plainly, and let the answer be what it is."},
+          {l:"A", t:"Come up with a good reason why now still isn't quite the right time."}
+        ]
+      },
+      {
+        text: "Something you thought you'd worked through flares up again, out of nowhere. Your first reaction is to...",
+        options: [
+          {l:"C", t:"Take the blame to smooth it over, even if it wasn't really yours to own."},
+          {l:"D", t:"Recognize it as new ground, not failure, and keep going anyway."},
+          {l:"A", t:"Decide none of the progress actually mattered, and spiral a little."},
+          {l:"B", t:"Quietly add a new rule or safeguard so it \"can never happen again.\""}
+        ]
+      },
+      {
+        text: "It's late, you can't sleep, and tomorrow's on your mind. You end up...",
+        options: [
+          {l:"D", t:"Naming three things you can actually do about it tomorrow, then letting the rest go."},
+          {l:"A", t:"Running through every way it could go wrong, on a loop."},
+          {l:"B", t:"Getting up to reorganize or prep for every contingency you can think of."},
+          {l:"C", t:"Worrying mostly about what people will think if it goes badly."}
+        ]
+      }
+    ],
+    results: {
+      A: {
+        tag: "Your pattern",
+        title: "The Overthinker",
+        desc: "You meet fear by turning it over and over — analyzing, rewriting, waiting for a certainty that never quite arrives. From the outside it looks careful; in your head it can be a full-time job. Your risk: the moment passes, or the decision gets made for you, while you're still weighing option twelve.",
+        nudge: "<strong>This is straight out of De Innerlijke Terugkeer: Angst en Vertrouwen (Fear and Trust)</strong> — the chapter on your inner smoke detector, and the sentences that keep feeding it (\"what if it goes wrong\"). Worth exploring further if you want fewer rewrites and more decisions that actually get made."
+      },
+      B: {
+        tag: "Your pattern",
+        title: "The Controller",
+        desc: "You meet fear by tightening your grip — covering every risk, building in one more safeguard, one more plan B. It can look like thoroughness; underneath, it's often a search for a certainty that doesn't exist. Your risk: never quite feeling like it's \"enough,\" because the real gap isn't in your preparation — it's in an old belief that collapsing is unsurvivable.",
+        nudge: "<strong>This is straight out of De Innerlijke Terugkeer: Angst en Vertrouwen (Fear and Trust)</strong> — the chapter on why safety has to be built from the inside, because no amount of outside control ever quite closes that gap. Worth exploring further if \"enough\" preparation never actually feels like enough."
+      },
+      C: {
+        tag: "Your pattern",
+        title: "The Appeaser",
+        desc: "You meet fear by smoothing things over — saying yes when you mean no, softening what you actually think, keeping the peace before keeping yourself. People experience you as easy, generous, agreeable. Your risk: quietly resenting the gap between what you agreed to and what you actually wanted — and never saying so.",
+        nudge: "<strong>This is straight out of De Innerlijke Terugkeer: Angst en Vertrouwen (Fear and Trust)</strong> — the chapters on trusting others and setting boundaries, which make the case that a kind, clear no is a condition for real closeness, not a threat to it. Worth exploring further if agreement has started costing you more than it gives back."
+      },
+      D: {
+        tag: "Your pattern",
+        title: "The Anchor",
+        desc: "You feel the fear like everyone else does — the nerves, the hesitation — but you've learned to act alongside it instead of waiting for it to leave first. You take the small step while the unease is still there, and let the evidence build. Your risk: assuming this came naturally, and forgetting it's a skill that needs the same small reps as everyone else's.",
+        nudge: "<strong>This is straight out of De Innerlijke Terugkeer: Angst en Vertrouwen (Fear and Trust)</strong> — the anchoring technique for calling up a trusted state on demand, plus the daily toolbox for using it. Worth exploring further to make this instinct something you can reach for on purpose, not just when it happens to show up."
+      }
+    }
+  },
+  nl: {
+    title: "Wat doe jij als angst het stuur overneemt?",
+    subtitle: "Acht korte momenten. Geen goed of fout — alleen de manier waarop angst zich bij jou al meldt.",
+    backLabel: "terug",
+    restartLabel: "Nog eens doen",
+    landingP1: "Angst schreeuwt zelden. Meestal klinkt het heel redelijk — \"ik denk het nog even rustig door\", \"ik ben gewoon voorzichtig\", \"ik houd liever de vrede\". Onderhuids is het steeds hetzelfde oude alarmsysteem, alleen in een andere vermomming, afhankelijk van wie jij bent.",
+    landingP2: "Beantwoord acht korte, alledaagse momenten en ontdek welke vermomming angst bij jou meestal draagt — en welk deel van Angst en Vertrouwen het dichtst aansluit bij jouw patroon.",
+    bookChip1: "📖 De Innerlijke Terugkeer: Angst en Vertrouwen",
+    bookChip2: "📖 De weg terug naar innerlijke rust",
+    startLabel: "Start de quiz →",
+    byline: "Een korte oefening van Bart Schaap, gebaseerd op zijn werk rond angst, veiligheid en vertrouwen.",
+    printLabel: "Print mijn resultaat",
+    questionCount: n => `Vraag ${n} van 8`,
+    questions: [
+      {
+        text: "Een grote kans valt eindelijk in je schoot — de rol, het project, de kans waar je al jaren op hoopte. Wat doe je als eerste?",
+        options: [
+          {l:"A", t:"Vragen om \"nog even wat bedenktijd\" — en waarschijnlijk nog een week erna."},
+          {l:"B", t:"Beginnen met alles opsommen wat er mis kan gaan, voordat je zelfs maar ja zegt."},
+          {l:"C", t:"Je afvragen wat iedereen ervan zou vinden, en dat laten bepalen."},
+          {l:"D", t:"De zenuwen voelen, diep ademhalen, en toch ja zeggen — stap voor stap."}
+        ]
+      },
+      {
+        text: "Iemand om wie je geeft, wordt opener dan je gewend bent en zoekt meer nabijheid. Jij...",
+        options: [
+          {l:"B", t:"Begint stiekem te bepalen hoeveel tijd en toegang die persoon krijgt, om het behapbaar te houden."},
+          {l:"C", t:"Verandert van onderwerp, houdt het licht — veiliger voor jullie allebei, zeg je jezelf."},
+          {l:"D", t:"Blijft net iets langer dan comfortabel voelt, en laat die persoon een beetje dichterbij."},
+          {l:"A", t:"Speelt het gesprek het hele uur daarna nog af, en vraagt je af wat het nou echt betekende."}
+        ]
+      },
+      {
+        text: "Je moet een bericht versturen dat een lastige reactie kan krijgen. Voor je op verzenden drukt...",
+        options: [
+          {l:"C", t:"Zwak je het zo af dat het bijna niet meer zegt wat je eigenlijk bedoelt."},
+          {l:"D", t:"Schrijf je het eenmaal, lees je het terug, en verstuur je het."},
+          {l:"A", t:"Herschrijf je het drie keer, en laat je het dan nog even liggen."},
+          {l:"B", t:"Bedenk je eerst een antwoord op elke mogelijke reactie, voordat je iets durft te versturen."}
+        ]
+      },
+      {
+        text: "Een vriend vraagt een gunst waar je oprecht geen ruimte voor hebt. Jij...",
+        options: [
+          {l:"D", t:"Zegt gewoon vriendelijk en duidelijk nee, en laat het daar."},
+          {l:"A", t:"Besteedt de dag aan het scenario \"wat als die persoon boos op me is\"."},
+          {l:"B", t:"Zegt ja, en zoekt dan stiekem uit hoe je de schade voor jezelf kunt beperken."},
+          {l:"C", t:"Zegt meteen ja — nee zeggen voelt nog erger dan jezelf overbelasten."}
+        ]
+      },
+      {
+        text: "Je staat op het punt een besluit te nemen zonder dat iemand kan bevestigen dat het de juiste keuze is — wat je koopt, welk plan je kiest. Jij...",
+        options: [
+          {l:"A", t:"Blijft research doen, maakt nog een lijstje, en komt toch nergens echt uit."},
+          {l:"B", t:"Besluit, en checkt het besluit daarna dagenlang nog twee, drie keer."},
+          {l:"C", t:"Stuurt iemand een berichtje en laat diens antwoord stilletjes het jouwe worden."},
+          {l:"D", t:"Besluit eenmaal, vertrouwt je eigen inschatting, en gaat verder."}
+        ]
+      },
+      {
+        text: "Het is tijd om meer te vragen — een loonsverhoging, een hoger tarief, een grotere vraag. Je instinct is om...",
+        options: [
+          {l:"B", t:"Eerst een waterdicht verhaal te bouwen dat elk mogelijk bezwaar al afdekt."},
+          {l:"C", t:"Het maar te laten zitten — het aankaarten voelt al snel als hebberig."},
+          {l:"D", t:"Diep adem te halen, het bedrag gewoon te noemen, en het antwoord te laten zijn wat het is."},
+          {l:"A", t:"Een goede reden te verzinnen waarom nu nog steeds niet helemaal het juiste moment is."}
+        ]
+      },
+      {
+        text: "Iets waarvan je dacht dat je het had verwerkt, steekt onverwacht weer de kop op. Je eerste reactie is om...",
+        options: [
+          {l:"C", t:"De schuld op je te nemen om het glad te strijken, ook als het niet echt de jouwe was."},
+          {l:"D", t:"Het te herkennen als nieuw terrein, niet als falen, en gewoon door te gaan."},
+          {l:"A", t:"Te concluderen dat al die vooruitgang blijkbaar niets voorstelde, en een beetje door te draaien."},
+          {l:"B", t:"Stiekem een nieuwe regel of vangnet toe te voegen zodat \"dit nooit meer kan gebeuren\"."}
+        ]
+      },
+      {
+        text: "Het is laat, je kunt niet slapen, en morgen spookt door je hoofd. Je komt uiteindelijk terecht bij...",
+        options: [
+          {l:"D", t:"Drie dingen benoemen die je er morgen daadwerkelijk aan kunt doen, en de rest laten gaan."},
+          {l:"A", t:"Elke manier waarop het mis kan gaan steeds opnieuw afspelen."},
+          {l:"B", t:"Opstaan om alles te reorganiseren of voor te bereiden op elk scenario dat je kunt bedenken."},
+          {l:"C", t:"Vooral piekeren over wat mensen zullen denken als het misgaat."}
+        ]
+      }
+    ],
+    results: {
+      A: {
+        tag: "Jouw patroon",
+        title: "De Overdenker",
+        desc: "Jij ontmoet angst door hem te blijven overdenken — analyseren, herschrijven, wachten op zekerheid die maar niet komt. Van buiten lijkt het zorgvuldig; in je hoofd kan het een volledige dagtaak zijn. Je risico: het moment gaat voorbij, of de keuze wordt voor je gemaakt, terwijl jij nog bij optie twaalf zit.",
+        nudge: "<strong>Dit is recht uit Angst en Vertrouwen</strong> — het hoofdstuk over je innerlijke rookmelder en de zinnen die hem blijven voeren (\"wat als het misgaat\"). De moeite waard als je wilt stoppen met tien keer herschrijven en vaker gewoon een besluit wilt nemen."
+      },
+      B: {
+        tag: "Jouw patroon",
+        title: "De Controleur",
+        desc: "Jij ontmoet angst door je grip aan te scherpen — elk risico afdekken, nog een vangnet, nog een plan B. Het lijkt op grondigheid; onderhuids is het vaak een zoektocht naar een zekerheid die niet bestaat. Je risico: nooit het gevoel hebben dat het \"genoeg\" is, omdat het echte gat niet in je voorbereiding zit — maar in een oude overtuiging dat instorten niet te overleven is.",
+        nudge: "<strong>Dit is recht uit Angst en Vertrouwen</strong> — het hoofdstuk over waarom veiligheid van binnenuit moet komen, omdat geen hoeveelheid controle van buiten dat gat ooit echt dicht. De moeite waard als \"genoeg\" voorbereiding bij jou nooit genoeg aanvoelt."
+      },
+      C: {
+        tag: "Jouw patroon",
+        title: "De Aanpasser",
+        desc: "Jij ontmoet angst door de randjes glad te strijken — ja zeggen terwijl je nee bedoelt, afzwakken wat je eigenlijk denkt, de vrede bewaren voordat je jezelf bewaart. Mensen ervaren je als makkelijk, gul, inschikkelijk. Je risico: stilletjes gefrustreerd raken over het gat tussen wat je toezegde en wat je eigenlijk wilde — en dat nooit zeggen.",
+        nudge: "<strong>Dit is recht uit Angst en Vertrouwen</strong> — de hoofdstukken over anderen vertrouwen en grenzen stellen, die laten zien dat een vriendelijk, duidelijk nee een voorwaarde is voor echte verbinding, geen bedreiging ervan. De moeite waard als instemmen je inmiddels meer kost dan het oplevert."
+      },
+      D: {
+        tag: "Jouw patroon",
+        title: "De Anker",
+        desc: "Jij voelt de angst net als iedereen — de zenuwen, de aarzeling — maar je hebt geleerd om ernaast te handelen in plaats van te wachten tot hij weggaat. Je zet de kleine stap terwijl het ongemak er nog is, en laat het bewijs zich opstapelen. Je risico: denken dat dit je vanzelf kwam aanwaaien, en vergeten dat het een vaardigheid is die dezelfde kleine herhalingen nodig heeft als bij iedereen.",
+        nudge: "<strong>Dit is recht uit Angst en Vertrouwen</strong> — de ankertechniek om een vertrouwde staat op te roepen wanneer je hem nodig hebt, plus het dagelijkse programma om dat te blijven oefenen. De moeite waard om hiervan een bewuste vaardigheid te maken, in plaats van iets dat toevallig een keer gebeurt."
+      }
+    }
+  }
+};
+
+let lang = "en";
+let current = 0;
+let answers = [];
+let screen = "landing";
+
+function setLang(l) {
+  lang = l;
+  document.getElementById("lang-en").classList.toggle("active", l === "en");
+  document.getElementById("lang-nl").classList.toggle("active", l === "nl");
+  render();
+}
+
+function startQuiz() {
+  screen = "quiz";
+  current = 0;
+  answers = [];
+  document.getElementById("landing-card").classList.add("hidden");
+  document.getElementById("progress-wrap").classList.remove("hidden");
+  render();
+}
+
+function render() {
+  const c = content[lang];
+  document.getElementById("title").textContent = c.title;
+  document.getElementById("subtitle").textContent = c.subtitle;
+  document.getElementById("back-label").textContent = c.backLabel;
+  document.getElementById("landing-p1").textContent = c.landingP1;
+  document.getElementById("landing-p2").textContent = c.landingP2;
+  document.getElementById("book-chip-1").textContent = c.bookChip1;
+  document.getElementById("book-chip-2").textContent = c.bookChip2;
+  document.getElementById("start-btn").textContent = c.startLabel;
+  document.getElementById("byline").textContent = c.byline;
+
+  if (screen === "landing") {
+    return;
+  }
+
+  if (current >= c.questions.length) {
+    showResult();
+    return;
+  }
+
+  document.getElementById("quiz-card").classList.remove("hidden");
+  document.getElementById("result-card").classList.add("hidden");
+
+  const q = c.questions[current];
+  document.getElementById("q-count").textContent = c.questionCount(current + 1);
+  document.getElementById("q-text").textContent = q.text;
+  document.getElementById("progress-bar").style.width = ((current) / c.questions.length * 100) + "%";
+
+  const optsDiv = document.getElementById("q-options");
+  optsDiv.innerHTML = "";
+  q.options.forEach(opt => {
+    const btn = document.createElement("button");
+    btn.className = "option";
+    btn.textContent = opt.t;
+    btn.onclick = () => selectAnswer(opt.l);
+    optsDiv.appendChild(btn);
+  });
+
+  document.getElementById("btn-back").disabled = current === 0;
+}
+
+function selectAnswer(letter) {
+  answers[current] = letter;
+  current++;
+  render();
+}
+
+function goBack() {
+  if (current > 0) {
+    current--;
+    render();
+  }
+}
+
+function showResult() {
+  const c = content[lang];
+  document.getElementById("quiz-card").classList.add("hidden");
+  document.getElementById("result-card").classList.remove("hidden");
+  document.getElementById("progress-bar").style.width = "100%";
+
+  const tally = { A: 0, B: 0, C: 0, D: 0 };
+  answers.forEach(a => tally[a]++);
+  let winner = "A";
+  let max = -1;
+  ["A","B","C","D"].forEach(k => {
+    if (tally[k] > max) { max = tally[k]; winner = k; }
+  });
+
+  const r = c.results[winner];
+  document.getElementById("result-tag").textContent = r.tag;
+  document.getElementById("result-title").textContent = r.title;
+  document.getElementById("result-desc").textContent = r.desc;
+  document.getElementById("result-nudge").innerHTML = r.nudge;
+  document.getElementById("restart-btn").textContent = c.restartLabel;
+  document.getElementById("print-btn").textContent = c.printLabel;
+  document.getElementById("print-header").textContent = c.title;
+  document.getElementById("print-byline").textContent = c.byline;
+}
+
+function restart() {
+  current = 0;
+  answers = [];
+  render();
+}
+
+render();
+</script>
+
+</body>
+</html>

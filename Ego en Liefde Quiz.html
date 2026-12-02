@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>How Much Are You Living From Ego, How Much From Love?</title>
+<style>
+  :root {
+    --cream: #FAF6EF;
+    --ink: #2B2420;
+    --accent: #9C5B6B;
+    --accent-soft: #DBB8C1;
+    --line: #EDE0E3;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--cream);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    line-height: 1.55;
+  }
+  .wrap {
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 48px 24px 80px;
+  }
+  h1, h2 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-weight: normal;
+    line-height: 1.25;
+  }
+  h1 { font-size: 28px; margin: 0 0 8px; }
+  h2 { font-size: 22px; margin: 0 0 16px; }
+  .subtitle {
+    color: #6b6258;
+    font-size: 15px;
+    margin: 0 0 36px;
+  }
+  .lang-toggle-row {
+    display: flex;
+    justify-content: flex-end;
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 20px 24px 0;
+  }
+  .lang-toggle {
+    font-size: 14px;
+    display: inline-flex;
+    gap: 4px;
+    background: var(--cream);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    padding: 4px;
+  }
+  .lang-toggle button {
+    background: none;
+    border: none;
+    color: var(--ink);
+    padding: 8px 18px;
+    border-radius: 16px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .lang-toggle button.active {
+    background: var(--accent);
+    color: #fff;
+  }
+  .progress {
+    height: 4px;
+    background: var(--line);
+    border-radius: 2px;
+    overflow: hidden;
+    margin-bottom: 32px;
+  }
+  .progress-bar {
+    height: 100%;
+    background: var(--accent);
+    width: 12.5%;
+    transition: width 0.3s ease;
+  }
+  .card {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 32px 28px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+  }
+  .q-count {
+    font-size: 13px;
+    color: var(--accent);
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  .options {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 24px;
+  }
+  .option {
+    text-align: left;
+    background: var(--cream);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 14px 16px;
+    font-size: 15px;
+    cursor: pointer;
+    color: var(--ink);
+    transition: border-color 0.15s, background 0.15s;
+  }
+  .option:hover {
+    border-color: var(--accent-soft);
+    background: #fff;
+  }
+  .nav {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 24px;
+    font-size: 14px;
+  }
+  .nav button {
+    background: none;
+    border: none;
+    color: #8a8178;
+    cursor: pointer;
+    font-size: 14px;
+    padding: 4px 0;
+  }
+  .nav button:disabled {
+    opacity: 0;
+    cursor: default;
+  }
+  .result-tag {
+    display: inline-block;
+    font-size: 13px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+  .result-desc {
+    font-size: 16px;
+    margin-bottom: 24px;
+  }
+  .book-nudge {
+    background: var(--cream);
+    border-left: 3px solid var(--accent);
+    padding: 16px 18px;
+    border-radius: 0 10px 10px 0;
+    font-size: 14px;
+    color: #4a4339;
+  }
+  .book-nudge strong {
+    color: var(--ink);
+  }
+  .restart {
+    margin-top: 28px;
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    padding: 12px 22px;
+    border-radius: 10px;
+    font-size: 14px;
+    cursor: pointer;
+  }
+  .restart:hover { opacity: 0.9; }
+  .hidden { display: none; }
+  .landing-copy {
+    font-size: 16px;
+    margin: 0 0 20px;
+  }
+  .landing-copy:last-of-type { margin-bottom: 28px; }
+  .book-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 28px;
+  }
+  .book-chip {
+    font-size: 13px;
+    background: var(--cream);
+    border: 1px solid var(--line);
+    padding: 8px 14px;
+    border-radius: 8px;
+    color: #4a4339;
+  }
+  .start-btn {
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    padding: 14px 26px;
+    border-radius: 10px;
+    font-size: 15px;
+    cursor: pointer;
+  }
+  .start-btn:hover { opacity: 0.9; }
+  .byline {
+    font-size: 13px;
+    color: #8a8178;
+    margin-top: 24px;
+  }
+  .print-btn {
+    margin-top: 28px;
+    margin-right: 10px;
+    background: #fff;
+    color: var(--accent);
+    border: 1px solid var(--accent);
+    padding: 12px 22px;
+    border-radius: 10px;
+    font-size: 14px;
+    cursor: pointer;
+  }
+  .print-btn:hover { background: var(--cream); }
+  .print-only { display: none; }
+  @media print {
+    .lang-toggle-row, #progress-wrap, #landing-card, #quiz-card, .print-btn, .restart { display: none !important; }
+    body { background: #fff; }
+    .wrap { padding: 20px; max-width: 100%; }
+    .card { border: none; box-shadow: none; padding: 0; }
+    .print-only { display: block; }
+    .print-header {
+      font-size: 13px;
+      color: #6b6258;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 4px;
+    }
+    .print-byline {
+      margin-top: 24px;
+      font-size: 12px;
+      color: #6b6258;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="lang-toggle-row">
+<div class="lang-toggle">
+  <button id="lang-en" class="active" onclick="setLang('en')">EN</button>
+  <button id="lang-nl" onclick="setLang('nl')">NL</button>
+</div>
+</div>
+
+<div class="wrap">
+  <h1 id="title"></h1>
+  <p class="subtitle" id="subtitle"></p>
+
+  <div class="card" id="landing-card">
+    <p class="landing-copy" id="landing-p1"></p>
+    <p class="landing-copy" id="landing-p2"></p>
+    <div class="book-row">
+      <span class="book-chip" id="book-chip-1"></span>
+      <span class="book-chip" id="book-chip-2"></span>
+    </div>
+    <button class="start-btn" id="start-btn" onclick="startQuiz()"></button>
+    <p class="byline" id="byline"></p>
+  </div>
+
+  <div class="progress hidden" id="progress-wrap"><div class="progress-bar" id="progress-bar"></div></div>
+
+  <div class="card hidden" id="quiz-card">
+    <div class="q-count" id="q-count"></div>
+    <h2 id="q-text"></h2>
+    <div class="options" id="q-options"></div>
+    <div class="nav">
+      <button id="btn-back" onclick="goBack()">&larr; <span id="back-label"></span></button>
+      <span></span>
+    </div>
+  </div>
+
+  <div class="card hidden" id="result-card">
+    <p class="print-only print-header" id="print-header"></p>
+    <div class="result-tag" id="result-tag"></div>
+    <h2 id="result-title"></h2>
+    <p class="result-desc" id="result-desc"></p>
+    <div class="book-nudge" id="result-nudge"></div>
+    <button class="restart" id="restart-btn" onclick="restart()"></button>
+    <button class="print-btn" id="print-btn" onclick="window.print()"></button>
+    <p class="print-only print-byline" id="print-byline"></p>
+  </div>
+</div>
+
+<script>
+const content = {
+  en: {
+    title: "How Much Are You Living From Ego, How Much From Love?",
+    subtitle: "Eight small, everyday moments. No judgment — just a clearer look at which voice is running the show.",
+    backLabel: "back",
+    restartLabel: "Take it again",
+    landingP1: "Most of us don't live purely from fear or purely from love — we move between them, moment to moment, mostly without noticing which one just took the wheel. The ego isn't your enemy; it's an old survival strategy that's overstayed its welcome. But it helps to know its favorite disguises: control, approval-seeking, and over-analysis.",
+    landingP2: "Answer eight quick everyday scenarios and see which pattern you default to under a little pressure — and what the way back to presence might look like for you specifically.",
+    bookChip1: "📖 De Innerlijke Terugkeer: Ego en Liefde",
+    bookChip2: "🌿 The way back to yourself",
+    startLabel: "Start the quiz →",
+    byline: "A short exercise from Bart Schaap, drawing on the psychology and spiritual synthesis behind Ego en Liefde.",
+    printLabel: "Print my result",
+    questionCount: n => `Question ${n} of 8`,
+    questions: [
+      {
+        text: "Your weekend plans fall through at the last minute. Your first move is to...",
+        options: [
+          {l:"A", t:"Jump straight into fixing it — rebooking, rescheduling, getting a new plan locked down fast."},
+          {l:"B", t:"Check how everyone else feels about it before you let yourself feel anything."},
+          {l:"C", t:"Go over what went wrong and who should have planned it better."},
+          {l:"D", t:"Let it be messy for a minute and see what actually wants to happen instead."}
+        ]
+      },
+      {
+        text: "Someone important hasn't replied to your message in two days. You...",
+        options: [
+          {l:"B", t:"Start wondering what you did wrong, and rehearse how you'll smooth it over."},
+          {l:"C", t:"Re-read your message, looking for exactly where it could've landed wrong."},
+          {l:"D", t:"Notice the urge to check your phone again, and gently let your attention return to what you're doing."},
+          {l:"A", t:"Decide you'll just handle whatever it is yourself so you're not stuck waiting."}
+        ]
+      },
+      {
+        text: "You get feedback at work that stings more than it should. Your instinct is to...",
+        options: [
+          {l:"C", t:"Take it apart point by point to work out exactly how fair it really is."},
+          {l:"D", t:"Sit with the sting for a moment before reacting, and notice what it's actually touching."},
+          {l:"A", t:"Start building a plan to prove, concretely, that it isn't true."},
+          {l:"B", t:"Quietly wonder, underneath it, if this means they don't rate you anymore."}
+        ]
+      },
+      {
+        text: "You've got a free evening with absolutely nothing planned. You find yourself...",
+        options: [
+          {l:"D", t:"Actually enjoying the quiet, without needing to fill it with anything."},
+          {l:"A", t:"Making a list of everything you 'should' be using the time for instead."},
+          {l:"B", t:"Checking in on a few people — partly care, partly making sure everyone's fine with you."},
+          {l:"C", t:"Reading or researching something, so the evening at least produces one useful insight."}
+        ]
+      },
+      {
+        text: "A close friend cancels on you twice in a row. The story running in your head is...",
+        options: [
+          {l:"A", t:"\"Fine — I'll stop relying on people and just handle things myself.\""},
+          {l:"B", t:"\"Did I do something that made them pull back from me?\""},
+          {l:"C", t:"\"There's clearly a pattern here — let me work out exactly what it means.\""},
+          {l:"D", t:"\"This actually stings. Let me feel that, and just ask them honestly instead of guessing.\""}
+        ]
+      },
+      {
+        text: "You're about to share an opinion in a group that might not land well. You...",
+        options: [
+          {l:"B", t:"Soften it two or three times over before it even leaves your mouth, watching faces as you go."},
+          {l:"C", t:"Build the case carefully first, so it's airtight before anyone can push back."},
+          {l:"D", t:"Say it simply, stay with the discomfort of maybe being disagreed with, and let it land however it lands."},
+          {l:"A", t:"Say it firmly and push the conversation toward a decision, fast."}
+        ]
+      },
+      {
+        text: "Lying awake at 1am, your mind usually drifts to...",
+        options: [
+          {l:"C", t:"Replaying a conversation, working out exactly what everyone really meant."},
+          {l:"D", t:"Noticing you're awake, breathing, and gently coming back to the stillness of the room."},
+          {l:"A", t:"The to-do list, and whether tomorrow's actually under control."},
+          {l:"B", t:"Whether someone's upset with you, and what you could say to fix it."}
+        ]
+      },
+      {
+        text: "When you finally relax — really relax — what usually got you there was...",
+        options: [
+          {l:"D", t:"Nothing in particular. You just arrived there, present, without trying to."},
+          {l:"A", t:"Finishing everything on the list first, so you'd earned it."},
+          {l:"B", t:"Knowing everyone around you was okay, happy, taken care of."},
+          {l:"C", t:"Finally understanding something that had been nagging at you."}
+        ]
+      }
+    ],
+    results: {
+      A: {
+        tag: "Your pattern",
+        title: "The Achiever",
+        desc: "You keep yourself steady by staying in motion — planning, fixing, getting things handled before anyone has to ask twice. It works: things get done, and people learn they can count on you. Underneath it is an old rule that rest has to be earned and uncertainty has to be managed before you're allowed to relax. Your risk: mistaking control for peace, and missing the moments you were actually safe enough to simply stop.",
+        nudge: "<strong>This is explored in De Innerlijke Terugkeer: Ego en Liefde (Ego and Love)</strong> — particularly the chapters on control as one of fear's favorite disguises, and on finding abundance from trust rather than from chasing harder. Worth a read if slowing down feels, oddly, like the hardest thing you could do."
+      },
+      B: {
+        tag: "Your pattern",
+        title: "The Pleaser",
+        desc: "You read a room before you've even finished walking into it, and you'd rather bend a little than risk someone pulling away. That sensitivity makes you genuinely easy to be around — but it often costs you knowing what you actually want, underneath what keeps everyone else comfortable. Your risk: performing harmony so consistently that you lose track of your own voice inside it.",
+        nudge: "<strong>This is explored in De Innerlijke Terugkeer: Ego en Liefde (Ego and Love)</strong> — on how approval was never really about the other person, and on self-love as the source every other kind of love flows from. Worth a read if you've noticed you give a lot more than you ask for."
+      },
+      C: {
+        tag: "Your pattern",
+        title: "The Analyst",
+        desc: "You make sense of the world by taking it apart — examining, weighing, deciding exactly how something should be understood before you let yourself feel it. That clarity is real, and people lean on it. But it can also become a hiding place: as long as you're still analyzing, you don't quite have to sit with what's underneath. Your risk: thinking your way around a feeling instead of through it.",
+        nudge: "<strong>This is explored in De Innerlijke Terugkeer: Ego en Liefde (Ego and Love)</strong> — on the quiet, observing presence underneath every thought, and on feelings as a compass rather than a problem to solve. Worth a read if you tend to understand things long before you actually feel them."
+      },
+      D: {
+        tag: "Your pattern",
+        title: "The Homecomer",
+        desc: "More and more, you're able to meet what's happening — a cancelled plan, a sharp comment, a quiet evening — without immediately needing to fix it, soften it, explain it, or figure it out. The old patterns still show up sometimes; you just catch them sooner, and you don't need to chase the feeling away before you let it pass through. Your risk: assuming you've arrived somewhere permanent, when presence is really a return you keep making, not a place you land once.",
+        nudge: "<strong>This is explored in De Innerlijke Terugkeer: Ego en Liefde (Ego and Love)</strong> — on presence as the one thing you keep practicing rather than finally mastering. A good companion for the days it's easy to forget why the practice still matters."
+      }
+    }
+  },
+  nl: {
+    title: "Hoeveel leef je vanuit ego, hoeveel vanuit liefde?",
+    subtitle: "Acht kleine, alledaagse momenten. Geen oordeel — alleen een helderder beeld van wie er op dat moment het stuur vasthoudt.",
+    backLabel: "terug",
+    restartLabel: "Nog eens doen",
+    landingP1: "De meesten van ons leven niet puur vanuit angst of puur vanuit liefde — we bewegen er voortdurend tussen, meestal zonder te merken wie van de twee net het stuur overnam. Het ego is niet je vijand; het is een oude overlevingsstrategie die haar houdbaarheidsdatum ruim overschreden heeft. Maar het helpt om haar favoriete vermommingen te herkennen: controle, goedkeuring zoeken, en eindeloos analyseren.",
+    landingP2: "Beantwoord acht korte, alledaagse scenario's en ontdek op welk patroon jij teruggrijpt zodra er een beetje druk ontstaat — en hoe de weg terug naar aanwezigheid er voor jou specifiek uit zou kunnen zien.",
+    bookChip1: "📖 De Innerlijke Terugkeer: Ego en Liefde",
+    bookChip2: "🌿 De weg terug naar jezelf",
+    startLabel: "Start de quiz →",
+    byline: "Een korte oefening van Bart Schaap, gebaseerd op de psychologie en spirituele synthese achter Ego en Liefde.",
+    printLabel: "Print mijn resultaat",
+    questionCount: n => `Vraag ${n} van 8`,
+    questions: [
+      {
+        text: "Je weekendplan valt op het laatste moment in duigen. Je eerste reactie is om...",
+        options: [
+          {l:"A", t:"Meteen aan de slag te gaan met oplossen — herboeken, herplannen, snel een nieuw plan vastzetten."},
+          {l:"B", t:"Eerst te checken hoe iedereen zich erbij voelt, voordat je jezelf iets laat voelen."},
+          {l:"C", t:"Na te gaan wat er fout ging en wie het beter had moeten plannen."},
+          {l:"D", t:"Het even rommelig te laten zijn en te kijken wat er in plaats daarvan eigenlijk wil gebeuren."}
+        ]
+      },
+      {
+        text: "Iemand belangrijk reageert twee dagen niet op je bericht. Jij...",
+        options: [
+          {l:"B", t:"Begint je af te vragen wat je verkeerd deed, en oefent alvast hoe je het gaat gladstrijken."},
+          {l:"C", t:"Leest je bericht opnieuw, op zoek naar precies de plek waar het verkeerd kon overkomen."},
+          {l:"D", t:"Merkt de drang om je telefoon weer te checken, en laat je aandacht rustig terugkeren naar waar je mee bezig was."},
+          {l:"A", t:"Besluit dat je het zelf wel oplost, zodat je niet op iemand hoeft te wachten."}
+        ]
+      },
+      {
+        text: "Je krijgt feedback op je werk die meer steekt dan zou moeten. Je instinct is om...",
+        options: [
+          {l:"C", t:"Het punt voor punt te ontleden om precies vast te stellen hoe terecht het eigenlijk is."},
+          {l:"D", t:"Even bij de pijn te blijven voordat je reageert, en te merken wat er precies geraakt wordt."},
+          {l:"A", t:"Een plan te maken om concreet te bewijzen dat het niet waar is."},
+          {l:"B", t:"Je onderhuids af te vragen of dit betekent dat ze je niet meer zo waarderen."}
+        ]
+      },
+      {
+        text: "Je hebt een vrije avond zonder enig plan. Je merkt dat je...",
+        options: [
+          {l:"D", t:"Echt geniet van de rust, zonder de behoefte om die te vullen."},
+          {l:"A", t:"Een lijst maakt van alles wat je 'zou moeten' doen in plaats daarvan."},
+          {l:"B", t:"Bij een paar mensen checkt hoe het gaat — deels betrokkenheid, deels zeker willen weten dat iedereen oké is met jou."},
+          {l:"C", t:"Iets leest of uitzoekt, zodat de avond tenminste één bruikbaar inzicht oplevert."}
+        ]
+      },
+      {
+        text: "Een goede vriend(in) zegt twee keer op rij af. Het verhaal in je hoofd is...",
+        options: [
+          {l:"A", t:"\"Prima — dan ga ik niet meer op mensen rekenen en regel ik het zelf wel.\""},
+          {l:"B", t:"\"Heb ik iets gedaan waardoor die afstand ontstond?\""},
+          {l:"C", t:"\"Dit is duidelijk een patroon — laat me precies uitzoeken wat het betekent.\""},
+          {l:"D", t:"\"Dit doet echt pijn. Laat me dat voelen, en het gewoon eerlijk vragen in plaats van te gokken.\""}
+        ]
+      },
+      {
+        text: "Je staat op het punt een mening te delen in een groep die mogelijk niet goed valt. Jij...",
+        options: [
+          {l:"B", t:"Verzacht hem twee of drie keer voordat hij je mond uit komt, terwijl je gezichten afspeurt."},
+          {l:"C", t:"Bouwt eerst zorgvuldig je argumentatie op, zodat die waterdicht is voordat iemand tegensputtert."},
+          {l:"D", t:"Zegt het gewoon simpel, blijft bij het ongemak van misschien tegengesproken worden, en laat het vallen zoals het valt."},
+          {l:"A", t:"Zegt het stevig en stuurt het gesprek snel richting een besluit."}
+        ]
+      },
+      {
+        text: "Wakker liggen om 1 uur 's nachts — je gedachten dwalen meestal af naar...",
+        options: [
+          {l:"C", t:"Een gesprek dat je terugspeelt, op zoek naar wat iedereen nou precies bedoelde."},
+          {l:"D", t:"Merken dat je wakker bent, ademen, en rustig terugkeren naar de stilte van de kamer."},
+          {l:"A", t:"De to-dolijst, en of morgen wel onder controle is."},
+          {l:"B", t:"Of iemand boos op je is, en wat je zou kunnen zeggen om het goed te maken."}
+        ]
+      },
+      {
+        text: "Als je uiteindelijk echt ontspant, kwam dat meestal doordat...",
+        options: [
+          {l:"D", t:"Niets specifiek. Je kwam er gewoon, aanwezig, zonder ervoor te moeten proberen."},
+          {l:"A", t:"Je eerst alles van de lijst had afgewerkt, zodat je het verdiend had."},
+          {l:"B", t:"Je wist dat iedereen om je heen oké was, blij, verzorgd."},
+          {l:"C", t:"Je eindelijk iets begreep dat aan je had geknaagd."}
+        ]
+      }
+    ],
+    results: {
+      A: {
+        tag: "Jouw patroon",
+        title: "De Presteerder",
+        desc: "Jij houdt jezelf overeind door in beweging te blijven — plannen, oplossen, dingen regelen voordat iemand twee keer moet vragen. Het werkt: dingen gebeuren, en mensen leren dat ze op je kunnen rekenen. Onderhuids ligt er een oude regel dat rust verdiend moet worden en onzekerheid eerst onder controle moet zijn voordat je mag ontspannen. Je risico: controle verwarren met rust, en de momenten missen waarop je allang veilig genoeg was om gewoon te stoppen.",
+        nudge: "<strong>Dit wordt verkend in De Innerlijke Terugkeer: Ego en Liefde</strong> — vooral de hoofdstukken over controle als een van de favoriete vermommingen van angst, en over overvloed die ontstaat vanuit vertrouwen in plaats van harder jagen. De moeite waard als vertragen voor jou, vreemd genoeg, het moeilijkste voelt wat er is."
+      },
+      B: {
+        tag: "Jouw patroon",
+        title: "De Aanpasser",
+        desc: "Jij leest een ruimte al voordat je er goed en wel binnen bent, en buigt liever een beetje mee dan het risico te lopen dat iemand afstand neemt. Die gevoeligheid maakt je oprecht makkelijk in de omgang — maar het kost je vaak het zicht op wat jij zelf wilt, onder alles wat iedereen om je heen op zijn gemak houdt. Je risico: zo consequent harmonie spelen dat je je eigen stem erin kwijtraakt.",
+        nudge: "<strong>Dit wordt verkend in De Innerlijke Terugkeer: Ego en Liefde</strong> — over hoe goedkeuring nooit echt over de ander ging, en over zelfliefde als de bron waaruit alle andere liefde stroomt. De moeite waard als je merkt dat je veel meer geeft dan je vraagt."
+      },
+      C: {
+        tag: "Jouw patroon",
+        title: "De Denker",
+        desc: "Jij maakt de wereld hanteerbaar door hem te ontleden — onderzoeken, afwegen, precies bepalen hoe iets begrepen moet worden voordat je het laat voelen. Die helderheid is reëel, en mensen leunen erop. Maar het kan ook een schuilplaats worden: zolang je nog analyseert, hoef je nog niet echt te zitten met wat erachter ligt. Je risico: je gevoel wegdenken in plaats van het doorvoelen.",
+        nudge: "<strong>Dit wordt verkend in De Innerlijke Terugkeer: Ego en Liefde</strong> — over het stille, waarnemende bewustzijn onder elke gedachte, en over gevoelens als kompas in plaats van probleem om op te lossen. De moeite waard als je dingen vaak al begrijpt lang voordat je ze echt voelt."
+      },
+      D: {
+        tag: "Jouw patroon",
+        title: "De Thuiskomer",
+        desc: "Steeds vaker kun jij ontmoeten wat er gebeurt — een afgezegd plan, een scherpe opmerking, een stille avond — zonder het meteen te moeten oplossen, verzachten, verklaren of uitpluizen. De oude patronen duiken soms nog op; je herkent ze alleen sneller, en je hoeft het gevoel niet meer weg te jagen voordat je het laat voorbijtrekken. Je risico: denken dat je er permanent bent aangekomen, terwijl aanwezigheid vooral een terugkeer is die je blijft maken, geen plek waar je ooit definitief landt.",
+        nudge: "<strong>Dit wordt verkend in De Innerlijke Terugkeer: Ego en Liefde</strong> — over aanwezigheid als iets wat je blijft oefenen in plaats van ooit helemaal onder de knie krijgt. Een goede metgezel voor de dagen waarop je makkelijk vergeet waarom de oefening nog steeds telt."
+      }
+    }
+  }
+};
+
+let lang = "en";
+let current = 0;
+let answers = [];
+let screen = "landing";
+
+function setLang(l) {
+  lang = l;
+  document.getElementById("lang-en").classList.toggle("active", l === "en");
+  document.getElementById("lang-nl").classList.toggle("active", l === "nl");
+  render();
+}
+
+function startQuiz() {
+  screen = "quiz";
+  current = 0;
+  answers = [];
+  document.getElementById("landing-card").classList.add("hidden");
+  document.getElementById("progress-wrap").classList.remove("hidden");
+  render();
+}
+
+function render() {
+  const c = content[lang];
+  document.getElementById("title").textContent = c.title;
+  document.getElementById("subtitle").textContent = c.subtitle;
+  document.getElementById("back-label").textContent = c.backLabel;
+  document.getElementById("landing-p1").textContent = c.landingP1;
+  document.getElementById("landing-p2").textContent = c.landingP2;
+  document.getElementById("book-chip-1").textContent = c.bookChip1;
+  document.getElementById("book-chip-2").textContent = c.bookChip2;
+  document.getElementById("start-btn").textContent = c.startLabel;
+  document.getElementById("byline").textContent = c.byline;
+
+  if (screen === "landing") {
+    return;
+  }
+
+  if (current >= c.questions.length) {
+    showResult();
+    return;
+  }
+
+  document.getElementById("quiz-card").classList.remove("hidden");
+  document.getElementById("result-card").classList.add("hidden");
+
+  const q = c.questions[current];
+  document.getElementById("q-count").textContent = c.questionCount(current + 1);
+  document.getElementById("q-text").textContent = q.text;
+  document.getElementById("progress-bar").style.width = ((current) / c.questions.length * 100) + "%";
+
+  const optsDiv = document.getElementById("q-options");
+  optsDiv.innerHTML = "";
+  q.options.forEach(opt => {
+    const btn = document.createElement("button");
+    btn.className = "option";
+    btn.textContent = opt.t;
+    btn.onclick = () => selectAnswer(opt.l);
+    optsDiv.appendChild(btn);
+  });
+
+  document.getElementById("btn-back").disabled = current === 0;
+}
+
+function selectAnswer(letter) {
+  answers[current] = letter;
+  current++;
+  render();
+}
+
+function goBack() {
+  if (current > 0) {
+    current--;
+    render();
+  }
+}
+
+function showResult() {
+  const c = content[lang];
+  document.getElementById("quiz-card").classList.add("hidden");
+  document.getElementById("result-card").classList.remove("hidden");
+  document.getElementById("progress-bar").style.width = "100%";
+
+  const tally = { A: 0, B: 0, C: 0, D: 0 };
+  answers.forEach(a => tally[a]++);
+  let winner = "A";
+  let max = -1;
+  ["A","B","C","D"].forEach(k => {
+    if (tally[k] > max) { max = tally[k]; winner = k; }
+  });
+
+  const r = c.results[winner];
+  document.getElementById("result-tag").textContent = r.tag;
+  document.getElementById("result-title").textContent = r.title;
+  document.getElementById("result-desc").textContent = r.desc;
+  document.getElementById("result-nudge").innerHTML = r.nudge;
+  document.getElementById("restart-btn").textContent = c.restartLabel;
+  document.getElementById("print-btn").textContent = c.printLabel;
+  document.getElementById("print-header").textContent = c.title;
+  document.getElementById("print-byline").textContent = c.byline;
+}
+
+function restart() {
+  current = 0;
+  answers = [];
+  render();
+}
+
+render();
+</script>
+
+</body>
+</html>

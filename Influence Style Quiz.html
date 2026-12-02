@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>What's Your Natural Style of Influence?</title>
+<style>
+  :root {
+    --cream: #FAF6EF;
+    --ink: #2B2420;
+    --accent: #A8562E;
+    --accent-soft: #D9B99A;
+    --line: #E4D9C8;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--cream);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    line-height: 1.55;
+  }
+  .wrap {
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 48px 24px 80px;
+  }
+  h1, h2 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-weight: normal;
+    line-height: 1.25;
+  }
+  h1 { font-size: 28px; margin: 0 0 8px; }
+  h2 { font-size: 22px; margin: 0 0 16px; }
+  .subtitle {
+    color: #6b6258;
+    font-size: 15px;
+    margin: 0 0 36px;
+  }
+  .lang-toggle-row {
+    display: flex;
+    justify-content: flex-end;
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 20px 24px 0;
+  }
+  .lang-toggle {
+    font-size: 14px;
+    display: inline-flex;
+    gap: 4px;
+    background: var(--cream);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    padding: 4px;
+  }
+  .lang-toggle button {
+    background: none;
+    border: none;
+    color: var(--ink);
+    padding: 8px 18px;
+    border-radius: 16px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .lang-toggle button.active {
+    background: var(--accent);
+    color: #fff;
+  }
+  .progress {
+    height: 4px;
+    background: var(--line);
+    border-radius: 2px;
+    overflow: hidden;
+    margin-bottom: 32px;
+  }
+  .progress-bar {
+    height: 100%;
+    background: var(--accent);
+    width: 12.5%;
+    transition: width 0.3s ease;
+  }
+  .card {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 32px 28px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+  }
+  .q-count {
+    font-size: 13px;
+    color: var(--accent);
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  .options {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 24px;
+  }
+  .option {
+    text-align: left;
+    background: var(--cream);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 14px 16px;
+    font-size: 15px;
+    cursor: pointer;
+    color: var(--ink);
+    transition: border-color 0.15s, background 0.15s;
+  }
+  .option:hover {
+    border-color: var(--accent-soft);
+    background: #fff;
+  }
+  .nav {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 24px;
+    font-size: 14px;
+  }
+  .nav button {
+    background: none;
+    border: none;
+    color: #8a8178;
+    cursor: pointer;
+    font-size: 14px;
+    padding: 4px 0;
+  }
+  .nav button:disabled {
+    opacity: 0;
+    cursor: default;
+  }
+  .result-tag {
+    display: inline-block;
+    font-size: 13px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+  .result-desc {
+    font-size: 16px;
+    margin-bottom: 24px;
+  }
+  .book-nudge {
+    background: var(--cream);
+    border-left: 3px solid var(--accent);
+    padding: 16px 18px;
+    border-radius: 0 10px 10px 0;
+    font-size: 14px;
+    color: #4a4339;
+  }
+  .book-nudge strong {
+    color: var(--ink);
+  }
+  .restart {
+    margin-top: 28px;
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    padding: 12px 22px;
+    border-radius: 10px;
+    font-size: 14px;
+    cursor: pointer;
+  }
+  .restart:hover { opacity: 0.9; }
+  .hidden { display: none; }
+  .landing-copy {
+    font-size: 16px;
+    margin: 0 0 20px;
+  }
+  .landing-copy:last-of-type { margin-bottom: 28px; }
+  .book-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 28px;
+  }
+  .book-chip {
+    font-size: 13px;
+    background: var(--cream);
+    border: 1px solid var(--line);
+    padding: 8px 14px;
+    border-radius: 8px;
+    color: #4a4339;
+  }
+  .start-btn {
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    padding: 14px 26px;
+    border-radius: 10px;
+    font-size: 15px;
+    cursor: pointer;
+  }
+  .start-btn:hover { opacity: 0.9; }
+  .byline {
+    font-size: 13px;
+    color: #8a8178;
+    margin-top: 24px;
+  }
+  .print-btn {
+    margin-top: 28px;
+    margin-right: 10px;
+    background: #fff;
+    color: var(--accent);
+    border: 1px solid var(--accent);
+    padding: 12px 22px;
+    border-radius: 10px;
+    font-size: 14px;
+    cursor: pointer;
+  }
+  .print-btn:hover { background: var(--cream); }
+  .print-only { display: none; }
+  @media print {
+    .lang-toggle-row, #progress-wrap, #landing-card, #quiz-card, .print-btn, .restart { display: none !important; }
+    body { background: #fff; }
+    .wrap { padding: 20px; max-width: 100%; }
+    .card { border: none; box-shadow: none; padding: 0; }
+    .print-only { display: block; }
+    .print-header {
+      font-size: 13px;
+      color: #6b6258;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 4px;
+    }
+    .print-byline {
+      margin-top: 24px;
+      font-size: 12px;
+      color: #6b6258;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="lang-toggle-row">
+<div class="lang-toggle">
+  <button id="lang-en" class="active" onclick="setLang('en')">EN</button>
+  <button id="lang-nl" onclick="setLang('nl')">NL</button>
+</div>
+</div>
+
+<div class="wrap">
+  <h1 id="title"></h1>
+  <p class="subtitle" id="subtitle"></p>
+
+  <div class="card" id="landing-card">
+    <p class="landing-copy" id="landing-p1"></p>
+    <p class="landing-copy" id="landing-p2"></p>
+    <div class="book-row">
+      <span class="book-chip" id="book-chip-1"></span>
+      <span class="book-chip" id="book-chip-2"></span>
+    </div>
+    <button class="start-btn" id="start-btn" onclick="startQuiz()"></button>
+    <p class="byline" id="byline"></p>
+  </div>
+
+  <div class="progress hidden" id="progress-wrap"><div class="progress-bar" id="progress-bar"></div></div>
+
+  <div class="card hidden" id="quiz-card">
+    <div class="q-count" id="q-count"></div>
+    <h2 id="q-text"></h2>
+    <div class="options" id="q-options"></div>
+    <div class="nav">
+      <button id="btn-back" onclick="goBack()">&larr; <span id="back-label"></span></button>
+      <span></span>
+    </div>
+  </div>
+
+  <div class="card hidden" id="result-card">
+    <p class="print-only print-header" id="print-header"></p>
+    <div class="result-tag" id="result-tag"></div>
+    <h2 id="result-title"></h2>
+    <p class="result-desc" id="result-desc"></p>
+    <div class="book-nudge" id="result-nudge"></div>
+    <button class="restart" id="restart-btn" onclick="restart()"></button>
+    <button class="print-btn" id="print-btn" onclick="window.print()"></button>
+    <p class="print-only print-byline" id="print-byline"></p>
+  </div>
+</div>
+
+<script>
+const content = {
+  en: {
+    title: "What's Your Natural Style of Influence?",
+    subtitle: "Eight quick questions. No right answers — just the way you already move people.",
+    backLabel: "back",
+    restartLabel: "Take it again",
+    landingP1: "Some people influence by building warmth. Some by proving their expertise. Some through quiet, steady conviction most people don't even notice. There's no wrong way to move people — but you likely default to one style without realizing it.",
+    landingP2: "Answer eight quick scenarios and find out which one is yours — plus which of two upcoming books speaks most directly to how you already operate.",
+    bookChip1: "📖 Sell Like You Mean It",
+    bookChip2: "📖 Emotionally Intelligent Marketing",
+    startLabel: "Start the quiz →",
+    byline: "A short exercise from Bart Schaap, drawing on his background in psychotherapy and persuasion.",
+    printLabel: "Print my result",
+    questionCount: n => `Question ${n} of 8`,
+    questions: [
+      {
+        text: "Someone on your team seems unsure about an idea you proposed. Your first move?",
+        options: [
+          {l:"A", t:"Sit with them, ask how they're feeling about it, before pushing further."},
+          {l:"B", t:"Offer something useful — info, help, a resource — before asking for anything."},
+          {l:"C", t:"Calmly share your reasoning and experience so they can see why it works."},
+          {l:"D", t:"State your position clearly once, then give them space to come around."}
+        ]
+      },
+      {
+        text: "A potential client is hesitant to commit. What feels most natural?",
+        options: [
+          {l:"B", t:"Give them a small taste of value first, no strings attached."},
+          {l:"C", t:"Walk them through your track record and expertise, calmly."},
+          {l:"D", t:"Restate the offer plainly and let the decision sit with them."},
+          {l:"A", t:"Listen closely to what's really worrying them before saying anything else."}
+        ]
+      },
+      {
+        text: "You need to influence a decision in a meeting full of louder voices. You...",
+        options: [
+          {l:"C", t:"Speak last, with calm authority, summarizing what's really at stake."},
+          {l:"D", t:"Say your piece once, clearly, and don't repeat yourself to be heard."},
+          {l:"A", t:"Build on what others said, connecting points to show you're listening."},
+          {l:"B", t:"Bring something concrete and useful that helps the group move forward."}
+        ]
+      },
+      {
+        text: "Someone pushes back on your price or ask. Your instinct?",
+        options: [
+          {l:"D", t:"Hold the price, restate it once, and let them decide without pressure."},
+          {l:"A", t:"Check in on how they're feeling about the investment, not just the number."},
+          {l:"B", t:"Gently remind them of the value you've already given."},
+          {l:"C", t:"Explain, with quiet confidence, exactly what the price reflects."}
+        ]
+      },
+      {
+        text: "A friend asks for advice you know they won't like. You...",
+        options: [
+          {l:"A", t:"Lead with empathy — make sure they feel heard before anything hard."},
+          {l:"B", t:"Share what's helped you or others first, as an offering, not an order."},
+          {l:"C", t:"Tell them plainly, as someone with experience, and trust them to handle it."},
+          {l:"D", t:"Say it once, honestly, and let them sit with it without pushing further."}
+        ]
+      },
+      {
+        text: "You're writing a message to re-engage someone who went quiet. It leans toward...",
+        options: [
+          {l:"B", t:"Sending something useful with no ask attached."},
+          {l:"C", t:"A short, confident note about where things stand and why it matters."},
+          {l:"D", t:"A brief, honest note that leaves the door open without chasing."},
+          {l:"A", t:"Checking in on them as a person first, no agenda."}
+        ]
+      },
+      {
+        text: "People come to you when they need to decide something important. They'd say it's because...",
+        options: [
+          {l:"C", t:"You know your stuff and say it with calm certainty."},
+          {l:"D", t:"You tell the truth plainly, once, without pressure."},
+          {l:"A", t:"You really listen and make them feel understood."},
+          {l:"B", t:"You're generous — you give before you ask."}
+        ]
+      },
+      {
+        text: "When persuasion goes wrong for you, it's usually because you...",
+        options: [
+          {l:"D", t:"Said it once and let it go, even when it needed following up."},
+          {l:"A", t:"Got so focused on the relationship you never actually made the ask."},
+          {l:"B", t:"Gave and gave and never asked for anything back."},
+          {l:"C", t:"Assumed your expertise would speak for itself."}
+        ]
+      }
+    ],
+    results: {
+      A: {
+        tag: "Your style",
+        title: "The Connector",
+        desc: "You influence by making people feel genuinely seen. Trust is your opening move, not your reward — people lower their guard around you before you've asked for anything. Your risk: staying so focused on the relationship that you never quite make the ask.",
+        nudge: "<strong>This is Emotionally Intelligent Marketing territory</strong> — attunement over pressure, trust before the offer. Worth a look if you want to turn that natural read on people into something you can build on, intentionally."
+      },
+      B: {
+        tag: "Your style",
+        title: "The Giver",
+        desc: "You lead with generosity — value first, ask later, if at all. People trust you because you've already proven you're not just there to extract something. Your risk: giving and giving, and quietly resenting that no one asks what you need.",
+        nudge: "<strong>This is Emotionally Intelligent Marketing territory</strong> — building the \"emotional runway\" of trust before any offer. It'll show you how to keep giving without disappearing yourself in the process."
+      },
+      C: {
+        tag: "Your style",
+        title: "The Guide",
+        desc: "You influence through calm, earned authority. People listen because you clearly know what you're talking about, and you don't need to raise your voice to be heard. Your risk: assuming your expertise speaks for itself, and never finishing the sentence with an actual ask.",
+        nudge: "<strong>This is Sell Like You Mean It territory</strong> — reframing the ask itself as an act of respect, not persuasion. Worth a look if your expertise is solid but the actual \"close\" still feels like the hard part."
+      },
+      D: {
+        tag: "Your style",
+        title: "The Quiet Convictor",
+        desc: "You influence through consistency and quiet conviction — you say the true thing once, and you don't chase. People respect that you don't perform or push. Your risk: saying it once and letting it go, even when a simple follow-up would have closed the loop.",
+        nudge: "<strong>This is Sell Like You Mean It territory</strong> — scripts and frameworks built specifically for people who freeze up or go quiet right when following through matters most."
+      }
+    }
+  },
+  nl: {
+    title: "Wat is jouw natuurlijke beïnvloedingsstijl?",
+    subtitle: "Acht korte vragen. Geen goed of fout — alleen de manier waarop jij mensen al beweegt.",
+    backLabel: "terug",
+    restartLabel: "Nog eens doen",
+    landingP1: "Sommige mensen beïnvloeden door warmte op te bouwen. Anderen door hun expertise te bewijzen. Weer anderen door stille, standvastige overtuiging die de meeste mensen niet eens opmerken. Er is geen verkeerde manier om mensen te bewegen — maar je valt waarschijnlijk terug op één stijl zonder het door te hebben.",
+    landingP2: "Beantwoord acht korte scenario's en ontdek welke stijl de jouwe is — en welk van twee aankomende boeken het dichtst aansluit bij hoe jij al werkt.",
+    bookChip1: "📖 Sell Like You Mean It",
+    bookChip2: "📖 Emotionally Intelligent Marketing",
+    startLabel: "Start de quiz →",
+    byline: "Een korte oefening van Bart Schaap, gebaseerd op zijn achtergrond in psychotherapie en overtuigingskracht.",
+    printLabel: "Print mijn resultaat",
+    questionCount: n => `Vraag ${n} van 8`,
+    questions: [
+      {
+        text: "Iemand in je team twijfelt over een idee dat je voorstelde. Wat doe je als eerste?",
+        options: [
+          {l:"A", t:"Ga bij hem of haar zitten, vraag hoe het voelt, voordat je verder aandringt."},
+          {l:"B", t:"Bied eerst iets nuttigs aan — informatie, hulp, een bron — voordat je iets vraagt."},
+          {l:"C", t:"Deel rustig je redenering en ervaring, zodat ze zien waarom het werkt."},
+          {l:"D", t:"Zeg je standpunt eenmaal duidelijk, en geef daarna ruimte om erover na te denken."}
+        ]
+      },
+      {
+        text: "Een potentiële klant twijfelt om te beslissen. Wat voelt het meest natuurlijk?",
+        options: [
+          {l:"B", t:"Geef eerst een klein stukje waarde, zonder voorwaarden."},
+          {l:"C", t:"Loop rustig door je ervaring en resultaten heen."},
+          {l:"D", t:"Herhaal het aanbod gewoon duidelijk en laat de beslissing bij hen."},
+          {l:"A", t:"Goed luisteren naar wat hen echt zorgen baart, voordat je iets anders zegt."}
+        ]
+      },
+      {
+        text: "Je wilt een beslissing beïnvloeden in een vergadering vol luidere stemmen. Jij...",
+        options: [
+          {l:"C", t:"Spreekt als laatste, met rustig gezag, en vat samen wat er echt op het spel staat."},
+          {l:"D", t:"Zegt je punt eenmaal duidelijk en herhaalt het niet om gehoord te worden."},
+          {l:"A", t:"Bouwt voort op wat anderen zeiden, zodat ze merken dat je luistert."},
+          {l:"B", t:"Brengt iets concreets en nuttigs in dat de groep verder helpt."}
+        ]
+      },
+      {
+        text: "Iemand reageert kritisch op je prijs of verzoek. Wat is je instinct?",
+        options: [
+          {l:"D", t:"Houd de prijs vast, herhaal hem eenmaal, en laat hen beslissen zonder druk."},
+          {l:"A", t:"Vraag hoe de investering voor hen voelt, niet alleen het bedrag."},
+          {l:"B", t:"Herinner hen zachtjes aan de waarde die je al gaf."},
+          {l:"C", t:"Leg met rustig vertrouwen precies uit waar de prijs voor staat."}
+        ]
+      },
+      {
+        text: "Een vriend vraagt om advies waarvan je weet dat die het niet leuk zal vinden. Jij...",
+        options: [
+          {l:"A", t:"Begint met empathie — zorgt dat ze zich gehoord voelen voordat het moeilijk wordt."},
+          {l:"B", t:"Deelt eerst wat jou of anderen heeft geholpen, als aanbod, niet als bevel."},
+          {l:"C", t:"Zegt het gewoon eerlijk, als iemand met ervaring, en vertrouwt erop dat ze het aankunnen."},
+          {l:"D", t:"Zegt het eenmaal, eerlijk, en laat het daar zonder verder aan te dringen."}
+        ]
+      },
+      {
+        text: "Je schrijft een bericht om iemand die stil werd weer te bereiken. Het neigt naar...",
+        options: [
+          {l:"B", t:"Iets nuttigs sturen zonder dat er iets tegenover staat."},
+          {l:"C", t:"Een kort, zelfverzekerd bericht over de stand van zaken en waarom het ertoe doet."},
+          {l:"D", t:"Een kort, eerlijk bericht dat de deur openhoudt zonder achterna te zitten."},
+          {l:"A", t:"Eerst gewoon vragen hoe het met hen gaat, zonder agenda."}
+        ]
+      },
+      {
+        text: "Mensen komen naar jou als ze iets belangrijks moeten beslissen. Volgens hen komt dat omdat...",
+        options: [
+          {l:"C", t:"Je je zaakjes kent en het met rustige zekerheid zegt."},
+          {l:"D", t:"Je de waarheid gewoon eenmaal zegt, zonder druk."},
+          {l:"A", t:"Je echt luistert en hen het gevoel geeft begrepen te worden."},
+          {l:"B", t:"Je gul bent — je geeft voordat je vraagt."}
+        ]
+      },
+      {
+        text: "Als overtuigen bij jou misgaat, komt dat meestal omdat je...",
+        options: [
+          {l:"D", t:"Het eenmaal zei en liet rusten, ook toen opvolgen juist nodig was."},
+          {l:"A", t:"Zo gericht was op de relatie dat je nooit echt iets vroeg."},
+          {l:"B", t:"Bleef geven en geven, en nooit iets terugvroeg."},
+          {l:"C", t:"Aannam dat je expertise voor zich zou spreken."}
+        ]
+      }
+    ],
+    results: {
+      A: {
+        tag: "Jouw stijl",
+        title: "De Verbinder",
+        desc: "Jij beïnvloedt door mensen écht gezien te laten voelen. Vertrouwen is je openingszet, niet je beloning — mensen laten hun hoede zakken voordat je iets hebt gevraagd. Je risico: zo gericht blijven op de relatie dat je de vraag nooit echt stelt.",
+        nudge: "<strong>Dit is het terrein van Emotionally Intelligent Marketing</strong> — aansluiten in plaats van druk uitoefenen, vertrouwen vóór het aanbod. De moeite waard als je dat natuurlijke mensengevoel bewust wilt inzetten."
+      },
+      B: {
+        tag: "Jouw stijl",
+        title: "De Gever",
+        desc: "Jij leidt met gulheid — eerst waarde, dan pas (misschien) een vraag. Mensen vertrouwen je omdat je al hebt bewezen dat je niet alleen komt om iets te halen. Je risico: blijven geven, en stilletjes gefrustreerd raken omdat niemand vraagt wat jij nodig hebt.",
+        nudge: "<strong>Dit is het terrein van Emotionally Intelligent Marketing</strong> — de \"emotionele landingsbaan\" van vertrouwen bouwen vóór elk aanbod. Het laat zien hoe je kunt blijven geven zonder jezelf te verliezen."
+      },
+      C: {
+        tag: "Jouw stijl",
+        title: "De Gids",
+        desc: "Jij beïnvloedt door rustig, verdiend gezag. Mensen luisteren omdat je duidelijk weet waar je het over hebt, zonder je stem te moeten verheffen. Je risico: aannemen dat je expertise voor zich spreekt, en de zin nooit afmaken met een echte vraag.",
+        nudge: "<strong>Dit is het terrein van Sell Like You Mean It</strong> — de vraag zelf herkaderen als een daad van respect, niet van overtuigen. De moeite waard als je expertise solide is, maar de daadwerkelijke \"afronding\" nog het lastige deel voelt."
+      },
+      D: {
+        tag: "Jouw stijl",
+        title: "De Stille Overtuiger",
+        desc: "Jij beïnvloedt door consistentie en stille overtuiging — je zegt de waarheid eenmaal, en jaagt niet achterna. Mensen respecteren dat je niet speelt of pusht. Je risico: het eenmaal zeggen en laten rusten, ook wanneer een simpele opvolging het had afgerond.",
+        nudge: "<strong>Dit is het terrein van Sell Like You Mean It</strong> — scripts en kaders speciaal gebouwd voor mensen die juist dichtklappen of stil worden op het moment dat opvolgen het meest telt."
+      }
+    }
+  }
+};
+
+let lang = "en";
+let current = 0;
+let answers = [];
+let screen = "landing";
+
+function setLang(l) {
+  lang = l;
+  document.getElementById("lang-en").classList.toggle("active", l === "en");
+  document.getElementById("lang-nl").classList.toggle("active", l === "nl");
+  render();
+}
+
+function startQuiz() {
+  screen = "quiz";
+  current = 0;
+  answers = [];
+  document.getElementById("landing-card").classList.add("hidden");
+  document.getElementById("progress-wrap").classList.remove("hidden");
+  render();
+}
+
+function render() {
+  const c = content[lang];
+  document.getElementById("title").textContent = c.title;
+  document.getElementById("subtitle").textContent = c.subtitle;
+  document.getElementById("back-label").textContent = c.backLabel;
+  document.getElementById("landing-p1").textContent = c.landingP1;
+  document.getElementById("landing-p2").textContent = c.landingP2;
+  document.getElementById("book-chip-1").textContent = c.bookChip1;
+  document.getElementById("book-chip-2").textContent = c.bookChip2;
+  document.getElementById("start-btn").textContent = c.startLabel;
+  document.getElementById("byline").textContent = c.byline;
+
+  if (screen === "landing") {
+    return;
+  }
+
+  if (current >= c.questions.length) {
+    showResult();
+    return;
+  }
+
+  document.getElementById("quiz-card").classList.remove("hidden");
+  document.getElementById("result-card").classList.add("hidden");
+
+  const q = c.questions[current];
+  document.getElementById("q-count").textContent = c.questionCount(current + 1);
+  document.getElementById("q-text").textContent = q.text;
+  document.getElementById("progress-bar").style.width = ((current) / c.questions.length * 100) + "%";
+
+  const optsDiv = document.getElementById("q-options");
+  optsDiv.innerHTML = "";
+  q.options.forEach(opt => {
+    const btn = document.createElement("button");
+    btn.className = "option";
+    btn.textContent = opt.t;
+    btn.onclick = () => selectAnswer(opt.l);
+    optsDiv.appendChild(btn);
+  });
+
+  document.getElementById("btn-back").disabled = current === 0;
+}
+
+function selectAnswer(letter) {
+  answers[current] = letter;
+  current++;
+  render();
+}
+
+function goBack() {
+  if (current > 0) {
+    current--;
+    render();
+  }
+}
+
+function showResult() {
+  const c = content[lang];
+  document.getElementById("quiz-card").classList.add("hidden");
+  document.getElementById("result-card").classList.remove("hidden");
+  document.getElementById("progress-bar").style.width = "100%";
+
+  const tally = { A: 0, B: 0, C: 0, D: 0 };
+  answers.forEach(a => tally[a]++);
+  let winner = "A";
+  let max = -1;
+  ["A","B","C","D"].forEach(k => {
+    if (tally[k] > max) { max = tally[k]; winner = k; }
+  });
+
+  const r = c.results[winner];
+  document.getElementById("result-tag").textContent = r.tag;
+  document.getElementById("result-title").textContent = r.title;
+  document.getElementById("result-desc").textContent = r.desc;
+  document.getElementById("result-nudge").innerHTML = r.nudge;
+  document.getElementById("restart-btn").textContent = c.restartLabel;
+  document.getElementById("print-btn").textContent = c.printLabel;
+  document.getElementById("print-header").textContent = c.title;
+  document.getElementById("print-byline").textContent = c.byline;
+}
+
+function restart() {
+  current = 0;
+  answers = [];
+  render();
+}
+
+render();
+</script>
+
+</body>
+</html>

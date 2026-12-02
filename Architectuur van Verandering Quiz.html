@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>At Which Level Do You Actually Try to Change?</title>
+<style>
+  :root {
+    --cream: #FAF6EF;
+    --ink: #2B2420;
+    --accent: #5A5248;
+    --accent-soft: #D4C9B8;
+    --line: #E8E1D4;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--cream);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    line-height: 1.55;
+  }
+  .wrap {
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 48px 24px 80px;
+  }
+  h1, h2 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-weight: normal;
+    line-height: 1.25;
+  }
+  h1 { font-size: 28px; margin: 0 0 8px; }
+  h2 { font-size: 22px; margin: 0 0 16px; }
+  .subtitle {
+    color: #6b6258;
+    font-size: 15px;
+    margin: 0 0 36px;
+  }
+  .lang-toggle-row {
+    display: flex;
+    justify-content: flex-end;
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 20px 24px 0;
+  }
+  .lang-toggle {
+    font-size: 14px;
+    display: inline-flex;
+    gap: 4px;
+    background: var(--cream);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    padding: 4px;
+  }
+  .lang-toggle button {
+    background: none;
+    border: none;
+    color: var(--ink);
+    padding: 8px 18px;
+    border-radius: 16px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .lang-toggle button.active {
+    background: var(--accent);
+    color: #fff;
+  }
+  .progress {
+    height: 4px;
+    background: var(--line);
+    border-radius: 2px;
+    overflow: hidden;
+    margin-bottom: 32px;
+  }
+  .progress-bar {
+    height: 100%;
+    background: var(--accent);
+    width: 12.5%;
+    transition: width 0.3s ease;
+  }
+  .card {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 32px 28px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+  }
+  .q-count {
+    font-size: 13px;
+    color: var(--accent);
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  .options {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 24px;
+  }
+  .option {
+    text-align: left;
+    background: var(--cream);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 14px 16px;
+    font-size: 15px;
+    cursor: pointer;
+    color: var(--ink);
+    transition: border-color 0.15s, background 0.15s;
+  }
+  .option:hover {
+    border-color: var(--accent-soft);
+    background: #fff;
+  }
+  .nav {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 24px;
+    font-size: 14px;
+  }
+  .nav button {
+    background: none;
+    border: none;
+    color: #8a8178;
+    cursor: pointer;
+    font-size: 14px;
+    padding: 4px 0;
+  }
+  .nav button:disabled {
+    opacity: 0;
+    cursor: default;
+  }
+  .result-tag {
+    display: inline-block;
+    font-size: 13px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+  .result-desc {
+    font-size: 16px;
+    margin-bottom: 24px;
+  }
+  .book-nudge {
+    background: var(--cream);
+    border-left: 3px solid var(--accent);
+    padding: 16px 18px;
+    border-radius: 0 10px 10px 0;
+    font-size: 14px;
+    color: #4a4339;
+  }
+  .book-nudge strong {
+    color: var(--ink);
+  }
+  .restart {
+    margin-top: 28px;
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    padding: 12px 22px;
+    border-radius: 10px;
+    font-size: 14px;
+    cursor: pointer;
+  }
+  .restart:hover { opacity: 0.9; }
+  .hidden { display: none; }
+  .landing-copy {
+    font-size: 16px;
+    margin: 0 0 20px;
+  }
+  .landing-copy:last-of-type { margin-bottom: 28px; }
+  .book-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 28px;
+  }
+  .book-chip {
+    font-size: 13px;
+    background: var(--cream);
+    border: 1px solid var(--line);
+    padding: 8px 14px;
+    border-radius: 8px;
+    color: #4a4339;
+  }
+  .start-btn {
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    padding: 14px 26px;
+    border-radius: 10px;
+    font-size: 15px;
+    cursor: pointer;
+  }
+  .start-btn:hover { opacity: 0.9; }
+  .byline {
+    font-size: 13px;
+    color: #8a8178;
+    margin-top: 24px;
+  }
+  .print-btn {
+    margin-top: 28px;
+    margin-right: 10px;
+    background: #fff;
+    color: var(--accent);
+    border: 1px solid var(--accent);
+    padding: 12px 22px;
+    border-radius: 10px;
+    font-size: 14px;
+    cursor: pointer;
+  }
+  .print-btn:hover { background: var(--cream); }
+  .print-only { display: none; }
+  @media print {
+    .lang-toggle-row, #progress-wrap, #landing-card, #quiz-card, .print-btn, .restart { display: none !important; }
+    body { background: #fff; }
+    .wrap { padding: 20px; max-width: 100%; }
+    .card { border: none; box-shadow: none; padding: 0; }
+    .print-only { display: block; }
+    .print-header {
+      font-size: 13px;
+      color: #6b6258;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 4px;
+    }
+    .print-byline {
+      margin-top: 24px;
+      font-size: 12px;
+      color: #6b6258;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="lang-toggle-row">
+<div class="lang-toggle">
+  <button id="lang-en" class="active" onclick="setLang('en')">EN</button>
+  <button id="lang-nl" onclick="setLang('nl')">NL</button>
+</div>
+</div>
+
+<div class="wrap">
+  <h1 id="title"></h1>
+  <p class="subtitle" id="subtitle"></p>
+
+  <div class="card" id="landing-card">
+    <p class="landing-copy" id="landing-p1"></p>
+    <p class="landing-copy" id="landing-p2"></p>
+    <div class="book-row">
+      <span class="book-chip" id="book-chip-1"></span>
+      <span class="book-chip" id="book-chip-2"></span>
+    </div>
+    <button class="start-btn" id="start-btn" onclick="startQuiz()"></button>
+    <p class="byline" id="byline"></p>
+  </div>
+
+  <div class="progress hidden" id="progress-wrap"><div class="progress-bar" id="progress-bar"></div></div>
+
+  <div class="card hidden" id="quiz-card">
+    <div class="q-count" id="q-count"></div>
+    <h2 id="q-text"></h2>
+    <div class="options" id="q-options"></div>
+    <div class="nav">
+      <button id="btn-back" onclick="goBack()">&larr; <span id="back-label"></span></button>
+      <span></span>
+    </div>
+  </div>
+
+  <div class="card hidden" id="result-card">
+    <p class="print-only print-header" id="print-header"></p>
+    <div class="result-tag" id="result-tag"></div>
+    <h2 id="result-title"></h2>
+    <p class="result-desc" id="result-desc"></p>
+    <div class="book-nudge" id="result-nudge"></div>
+    <button class="restart" id="restart-btn" onclick="restart()"></button>
+    <button class="print-btn" id="print-btn" onclick="window.print()"></button>
+    <p class="print-only print-byline" id="print-byline"></p>
+  </div>
+</div>
+
+<script>
+const content = {
+  en: {
+    title: "At Which Level Do You Actually Try to Change?",
+    subtitle: "Eight quick scenarios. No right answers — just the layer where you default to doing the work.",
+    backLabel: "back",
+    restartLabel: "Take it again",
+    landingP1: "Every time you try to change something — a habit, a recurring fight, a goal that's gone nowhere for years — you're aiming at one of four layers: your surroundings, what you actually do, the belief quietly running underneath, or who you believe you are. Most change attempts don't fail from lack of effort. They fail because all the effort went into one layer while the real resistance was sitting one layer up or down.",
+    landingP2: "Answer eight real-life scenarios and find out which layer you default to — plus where the book goes next if you want to work the one you keep skipping.",
+    bookChip1: "📖 De Architectuur van Verandering",
+    bookChip2: "🧭 Based on Dilts, Robbins & Maslow",
+    startLabel: "Start the quiz →",
+    byline: "A short exercise from Bart Schaap, drawing on Robert Dilts' logical levels of change.",
+    printLabel: "Print my result",
+    questionCount: n => `Question ${n} of 8`,
+    questions: [
+      {
+        text: "You've decided, again, to finally get in shape. What's your actual first move?",
+        options: [
+          {l:"A", t:"Buy the new shoes, clear a corner of the house, set everything up before you start."},
+          {l:"B", t:"Just start moving today, however messy, and figure out the rest as you go."},
+          {l:"C", t:"Ask yourself honestly why the last three attempts didn't survive the third week."},
+          {l:"D", t:"Picture the kind of person who just does this without drama, and start acting like them."}
+        ]
+      },
+      {
+        text: "You keep losing your patience with the same person in the same kind of moment. What do you try first?",
+        options: [
+          {l:"B", t:"A concrete swap — count to ten, leave the room, change the words you reach for."},
+          {l:"C", t:"Dig into what you actually believe about yourself or them that keeps lighting the fuse."},
+          {l:"D", t:"Ask who you want to be in that moment, and act from that person instead of the old reflex."},
+          {l:"A", t:"Change the setting — don't have the hard conversation in the kitchen at 11pm, exhausted."}
+        ]
+      },
+      {
+        text: "A goal you've wanted for years is sitting exactly where it was a year ago. Your instinct?",
+        options: [
+          {l:"C", t:"Question the belief that's quietly been running the show — \"I'm not ready,\" \"people like me don't get that.\""},
+          {l:"D", t:"Ask what kind of person actually has that life, and start closing the gap in how you show up."},
+          {l:"A", t:"Change your surroundings — new environment, new circle, remove what keeps pulling you back."},
+          {l:"B", t:"Just do the next concrete task today, however small, instead of planning it again."}
+        ]
+      },
+      {
+        text: "You're putting off something that genuinely matters to you. What's your real move?",
+        options: [
+          {l:"D", t:"Ask yourself point-blank: am I someone who finishes what they start, or not?"},
+          {l:"A", t:"Change where or how you work — a different room, phone in another room, a clean desk."},
+          {l:"B", t:"Set a timer for ten minutes and just start, ready or not."},
+          {l:"C", t:"Ask what you're actually afraid the outcome will say about you if it's not perfect."}
+        ]
+      },
+      {
+        text: "You're trying to break a habit that no longer fits who you want to be — late scrolling, drinking, whatever it is. First move?",
+        options: [
+          {l:"A", t:"Remove the trigger — phone out of the bedroom, the stuff out of the house, a different route home."},
+          {l:"B", t:"Swap it directly for something else, right in the moment it usually happens."},
+          {l:"C", t:"Dig into what the habit is actually giving you, and the belief underneath that."},
+          {l:"D", t:"Decide you're simply someone who doesn't do that anymore, and let the behavior follow."}
+        ]
+      },
+      {
+        text: "A friend asks how you actually managed to change something hard. What do you tell them?",
+        options: [
+          {l:"B", t:"\"I just started doing it differently, every day, until it stopped feeling strange.\""},
+          {l:"C", t:"\"I finally caught the belief that was secretly working against me and swapped it out.\""},
+          {l:"D", t:"\"I stopped trying to force the behavior and started acting like the person who already had it handled.\""},
+          {l:"A", t:"\"I changed my surroundings first — once that shifted, the rest got easier.\""}
+        ]
+      },
+      {
+        text: "Something you tried to change keeps quietly slipping back to how it was. What's your read on why?",
+        options: [
+          {l:"C", t:"There's a belief underneath it I never actually dealt with — it just waited me out."},
+          {l:"D", t:"I never really saw myself as someone who'd changed — part of me still expected the old pattern."},
+          {l:"A", t:"I never actually changed the environment that was feeding the old pattern in the first place."},
+          {l:"B", t:"I only ever forced the behavior directly, with nothing underneath it to hold it up."}
+        ]
+      },
+      {
+        text: "If someone asked you the real secret to a change that actually sticks, you'd say...",
+        options: [
+          {l:"D", t:"Change who you believe you are first — the rest tends to follow almost on its own."},
+          {l:"A", t:"Set up your surroundings so the new thing is easy and the old thing is hard to reach."},
+          {l:"B", t:"Just repeat the new behavior enough times that it stops needing willpower."},
+          {l:"C", t:"Find the belief that's actually running things, and deal with that before anything else."}
+        ]
+      }
+    ],
+    results: {
+      A: {
+        tag: "Your level",
+        title: "The Environment-Changer",
+        desc: "You change the stage first — new surroundings, new people, a different room, a different route home. It's a real lever, and often the easiest one to pull. Your risk: the moment you're back in the old environment, the old pattern can quietly reappear, because nothing underneath it ever actually moved.",
+        nudge: "<strong>This is straight out of Dilts' logical levels</strong> — environment is the lowest, easiest lever to pull, and also the one most likely to get overridden by an untouched belief or identity sitting above it. De Architectuur van Verandering (The Architecture of Change) is worth a look if you want the change to survive you walking back into that same room."
+      },
+      B: {
+        tag: "Your level",
+        title: "The Behavior-Tweaker",
+        desc: "You go straight at the doing — a new routine, a direct swap, action today instead of more planning. That bias toward action is genuinely useful. Your risk: behavior changed on its own, with nothing shifted underneath, tends to get quietly overridden by a belief that never agreed to the change.",
+        nudge: "<strong>This is the exact gap the book calls out</strong> — most change attempts stall right here, at the behavior level, while an untouched belief underneath keeps winning. De Architectuur van Verandering (The Architecture of Change) is still awaiting an English edition, but the full model is in there if you want to see why this happens."
+      },
+      C: {
+        tag: "Your level",
+        title: "The Belief-Worker",
+        desc: "You go hunting for what's actually running the show underneath — the quiet sentence that's been sabotaging things without ever announcing itself. This is often exactly the right level to work at. Your risk: naming the belief and stopping there, without ever turning the insight into an actual next action.",
+        nudge: "<strong>This is the heart of the book's middle chapters</strong> — beliefs as invisible architecture, and the three steps to actually shift one, not just identify it. De Architectuur van Verandering (The Architecture of Change) goes deep here, if you want to take it further than this quiz."
+      },
+      D: {
+        tag: "Your level",
+        title: "The Identity-Shifter",
+        desc: "You work at the deepest layer — not \"what should I do\" but \"who is this person, and how do they already act.\" It's the most durable lever there is: once a change aligns with who you believe you are, the behavior underneath tends to follow almost on its own. Your risk: identity work can float above the ground if it never gets paired with one small, concrete action today.",
+        nudge: "<strong>This is the top of Dilts' model</strong> for a reason — identity-level change rarely gets overridden by anything beneath it. De Architectuur van Verandering (The Architecture of Change) shows how to pair that shift with the daily action that makes it real, even without an English edition yet."
+      }
+    }
+  },
+  nl: {
+    title: "Op welk niveau probeer jij eigenlijk te veranderen?",
+    subtitle: "Acht korte scenario's. Geen goed of fout — alleen het niveau waarop jij het werk standaard aanpakt.",
+    backLabel: "terug",
+    restartLabel: "Nog eens doen",
+    landingP1: "Elke keer dat je iets probeert te veranderen — een gewoonte, een terugkerende ruzie, een doel dat al jaren op zijn plek staat — richt je je op een van vier niveaus: je omgeving, wat je daadwerkelijk doet, de overtuiging die er stilletjes onder zit, of wie je denkt te zijn. De meeste veranderpogingen mislukken niet door gebrek aan inzet. Ze mislukken omdat alle inzet naar één niveau ging, terwijl de echte weerstand een niveau hoger of lager zat.",
+    landingP2: "Beantwoord acht herkenbare scenario's en ontdek op welk niveau jij standaard werkt — en waar het boek verder gaat als je het niveau wilt aanpakken dat je steeds overslaat.",
+    bookChip1: "📖 De Architectuur van Verandering",
+    bookChip2: "🧭 Gebaseerd op Dilts, Robbins & Maslow",
+    startLabel: "Start de quiz →",
+    byline: "Een korte oefening van Bart Schaap, gebaseerd op Robert Dilts' logische niveaus van verandering.",
+    printLabel: "Print mijn resultaat",
+    questionCount: n => `Vraag ${n} van 8`,
+    questions: [
+      {
+        text: "Je hebt weer besloten om eindelijk in vorm te komen. Wat is je eerste, echte stap?",
+        options: [
+          {l:"A", t:"De nieuwe schoenen kopen, een hoek van het huis vrijmaken, alles klaarzetten voordat je begint."},
+          {l:"B", t:"Gewoon vandaag beginnen met bewegen, rommelig of niet, en de rest onderweg uitzoeken."},
+          {l:"C", t:"Jezelf eerlijk afvragen waarom de vorige drie pogingen de derde week niet overleefden."},
+          {l:"D", t:"Je voorstellen hoe iemand is die dit gewoon zonder drama doet, en je daar al naar gedragen."}
+        ]
+      },
+      {
+        text: "Je verliest steeds je geduld bij dezelfde persoon in hetzelfde soort moment. Wat probeer je eerst?",
+        options: [
+          {l:"B", t:"Een concrete ruil — tot tien tellen, de kamer verlaten, andere woorden gebruiken."},
+          {l:"C", t:"Uitzoeken wat je eigenlijk over jezelf of hen gelooft dat de lont steeds aansteekt."},
+          {l:"D", t:"Jezelf afvragen wie je in dat moment wilt zijn, en vanuit die persoon handelen in plaats van de oude reflex."},
+          {l:"A", t:"De setting veranderen — het moeilijke gesprek niet om 11 uur 's avonds in de keuken voeren, doodmoe."}
+        ]
+      },
+      {
+        text: "Een doel dat je al jaren wilt, staat precies op dezelfde plek als een jaar geleden. Wat is je instinct?",
+        options: [
+          {l:"C", t:"De overtuiging ter discussie stellen die stilletjes de show regisseert — \"ik ben er nog niet klaar voor\", \"mensen zoals ik krijgen dat niet\"."},
+          {l:"D", t:"Je afvragen wat voor persoon dat leven eigenlijk heeft, en het gat beginnen te dichten in hoe je je gedraagt."},
+          {l:"A", t:"Je omgeving veranderen — andere omgeving, andere kring, weghalen wat je blijft terugtrekken."},
+          {l:"B", t:"Gewoon de volgende concrete taak vandaag doen, hoe klein ook, in plaats van weer te plannen."}
+        ]
+      },
+      {
+        text: "Je stelt iets uit dat je oprecht belangrijk vindt. Wat is je echte zet?",
+        options: [
+          {l:"D", t:"Jezelf botweg afvragen: ben ik iemand die afmaakt waar hij aan begint, of niet?"},
+          {l:"A", t:"Waar of hoe je werkt veranderen — een andere kamer, telefoon in een andere ruimte, een opgeruimd bureau."},
+          {l:"B", t:"Een timer op tien minuten zetten en gewoon beginnen, klaar of niet."},
+          {l:"C", t:"Je afvragen waar je eigenlijk bang voor bent dat het resultaat over je zegt als het niet perfect is."}
+        ]
+      },
+      {
+        text: "Je probeert een gewoonte te doorbreken die niet meer past bij wie je wilt zijn — laat scrollen, drinken, wat dan ook. Eerste stap?",
+        options: [
+          {l:"A", t:"De trigger weghalen — telefoon uit de slaapkamer, het spul het huis uit, een andere route naar huis."},
+          {l:"B", t:"Het direct vervangen door iets anders, precies op het moment dat het normaal gebeurt."},
+          {l:"C", t:"Uitzoeken wat de gewoonte je eigenlijk oplevert, en de overtuiging daaronder."},
+          {l:"D", t:"Besluiten dat je gewoon iemand bent die dat niet meer doet, en het gedrag laten volgen."}
+        ]
+      },
+      {
+        text: "Een vriend vraagt hoe je iets moeilijks echt hebt veranderd. Wat vertel je?",
+        options: [
+          {l:"B", t:"\"Ik ben het gewoon elke dag anders gaan doen, tot het niet meer vreemd voelde.\""},
+          {l:"C", t:"\"Ik heb uiteindelijk de overtuiging gevonden die stiekem tegen me werkte en die vervangen.\""},
+          {l:"D", t:"\"Ik stopte met het gedrag forceren en begon te handelen als iemand die het al onder de knie had.\""},
+          {l:"A", t:"\"Ik veranderde eerst mijn omgeving — toen die verschoof, ging de rest makkelijker.\""}
+        ]
+      },
+      {
+        text: "Iets dat je probeerde te veranderen glipt stilletjes terug naar hoe het was. Wat is je verklaring?",
+        options: [
+          {l:"C", t:"Er zit een overtuiging onder die ik nooit echt heb aangepakt — die heeft me gewoon uitgezeten."},
+          {l:"D", t:"Ik zag mezelf nooit echt als iemand die veranderd was — een deel van mij verwachtte nog steeds het oude patroon."},
+          {l:"A", t:"Ik heb de omgeving die het oude patroon voedde nooit echt veranderd."},
+          {l:"B", t:"Ik heb alleen het gedrag zelf geforceerd, zonder iets daaronder om het vast te houden."}
+        ]
+      },
+      {
+        text: "Als iemand je naar het échte geheim vraagt van een verandering die blijft hangen, zeg je...",
+        options: [
+          {l:"D", t:"Verander eerst wie je denkt te zijn — de rest volgt vaak vrijwel vanzelf."},
+          {l:"A", t:"Richt je omgeving zo in dat het nieuwe makkelijk is en het oude moeilijk bereikbaar."},
+          {l:"B", t:"Herhaal het nieuwe gedrag gewoon vaak genoeg zodat het geen wilskracht meer nodig heeft."},
+          {l:"C", t:"Zoek de overtuiging die eigenlijk de touwtjes in handen heeft, en pak die aan voor al het andere."}
+        ]
+      }
+    ],
+    results: {
+      A: {
+        tag: "Jouw niveau",
+        title: "De Omgevingsveranderaar",
+        desc: "Jij verandert eerst het decor — nieuwe omgeving, andere mensen, een andere kamer, een andere route naar huis. Het is een reëel hefpunt, en vaak het makkelijkste om aan te trekken. Je risico: zodra je weer in de oude omgeving staat, kan het oude patroon stilletjes terugkeren, omdat er daaronder nooit echt iets is verschoven.",
+        nudge: "<strong>Dit komt recht uit Dilts' logische niveaus</strong> — omgeving is het laagste, makkelijkste hefpunt, en ook het meest kwetsbaar voor een onaangeroerde overtuiging of identiteit daarboven. De Architectuur van Verandering is de moeite waard als je wilt dat de verandering overleeft zodra je weer in die oude kamer staat."
+      },
+      B: {
+        tag: "Jouw niveau",
+        title: "De Gedragsbijschaver",
+        desc: "Jij gaat recht op het doen af — een nieuwe routine, een directe omruiling, vandaag actie in plaats van nog meer plannen. Die neiging naar actie is echt waardevol. Je risico: gedrag dat op zichzelf verandert, zonder dat er iets daaronder is verschoven, wordt vaak stilletjes overruled door een overtuiging die nooit heeft ingestemd met de verandering.",
+        nudge: "<strong>Dit is precies het gat dat het boek benoemt</strong> — de meeste veranderpogingen lopen hier vast, op gedragsniveau, terwijl een onaangeroerde overtuiging daaronder blijft winnen. De Architectuur van Verandering laat zien waarom, en wat je daaraan doet."
+      },
+      C: {
+        tag: "Jouw niveau",
+        title: "De Overtuigingswerker",
+        desc: "Jij gaat op zoek naar wat er eigenlijk onder de motorkap draait — de stille zin die dingen al tijden saboteert zonder zich aan te kondigen. Dat is vaak precies het juiste niveau om op te werken. Je risico: de overtuiging benoemen en daar blijven steken, zonder het inzicht ooit om te zetten in een echte volgende actie.",
+        nudge: "<strong>Dit is de kern van de middelste hoofdstukken van het boek</strong> — overtuigingen als onzichtbare architectuur, en de drie stappen om er daadwerkelijk één te verschuiven, niet alleen te benoemen. De Architectuur van Verandering gaat hier diep op in."
+      },
+      D: {
+        tag: "Jouw niveau",
+        title: "De Identiteitsverschuiver",
+        desc: "Jij werkt op het diepste niveau — niet \"wat moet ik doen\" maar \"wie is deze persoon, en hoe handelt die al.\" Het is het meest duurzame hefpunt dat er is: zodra een verandering past bij wie je denkt te zijn, volgt het gedrag daaronder vaak vrijwel automatisch. Je risico: identiteitswerk dat los van de grond blijft zweven als het nooit gekoppeld wordt aan één kleine, concrete actie vandaag.",
+        nudge: "<strong>Dit is niet voor niets de top van Dilts' model</strong> — verandering op identiteitsniveau wordt zelden overruled door iets daaronder. De Architectuur van Verandering laat zien hoe je die verschuiving koppelt aan de dagelijkse actie die het echt maakt."
+      }
+    }
+  }
+};
+
+let lang = "en";
+let current = 0;
+let answers = [];
+let screen = "landing";
+
+function setLang(l) {
+  lang = l;
+  document.getElementById("lang-en").classList.toggle("active", l === "en");
+  document.getElementById("lang-nl").classList.toggle("active", l === "nl");
+  render();
+}
+
+function startQuiz() {
+  screen = "quiz";
+  current = 0;
+  answers = [];
+  document.getElementById("landing-card").classList.add("hidden");
+  document.getElementById("progress-wrap").classList.remove("hidden");
+  render();
+}
+
+function render() {
+  const c = content[lang];
+  document.getElementById("title").textContent = c.title;
+  document.getElementById("subtitle").textContent = c.subtitle;
+  document.getElementById("back-label").textContent = c.backLabel;
+  document.getElementById("landing-p1").textContent = c.landingP1;
+  document.getElementById("landing-p2").textContent = c.landingP2;
+  document.getElementById("book-chip-1").textContent = c.bookChip1;
+  document.getElementById("book-chip-2").textContent = c.bookChip2;
+  document.getElementById("start-btn").textContent = c.startLabel;
+  document.getElementById("byline").textContent = c.byline;
+
+  if (screen === "landing") {
+    return;
+  }
+
+  if (current >= c.questions.length) {
+    showResult();
+    return;
+  }
+
+  document.getElementById("quiz-card").classList.remove("hidden");
+  document.getElementById("result-card").classList.add("hidden");
+
+  const q = c.questions[current];
+  document.getElementById("q-count").textContent = c.questionCount(current + 1);
+  document.getElementById("q-text").textContent = q.text;
+  document.getElementById("progress-bar").style.width = ((current) / c.questions.length * 100) + "%";
+
+  const optsDiv = document.getElementById("q-options");
+  optsDiv.innerHTML = "";
+  q.options.forEach(opt => {
+    const btn = document.createElement("button");
+    btn.className = "option";
+    btn.textContent = opt.t;
+    btn.onclick = () => selectAnswer(opt.l);
+    optsDiv.appendChild(btn);
+  });
+
+  document.getElementById("btn-back").disabled = current === 0;
+}
+
+function selectAnswer(letter) {
+  answers[current] = letter;
+  current++;
+  render();
+}
+
+function goBack() {
+  if (current > 0) {
+    current--;
+    render();
+  }
+}
+
+function showResult() {
+  const c = content[lang];
+  document.getElementById("quiz-card").classList.add("hidden");
+  document.getElementById("result-card").classList.remove("hidden");
+  document.getElementById("progress-bar").style.width = "100%";
+
+  const tally = { A: 0, B: 0, C: 0, D: 0 };
+  answers.forEach(a => tally[a]++);
+  let winner = "A";
+  let max = -1;
+  ["A","B","C","D"].forEach(k => {
+    if (tally[k] > max) { max = tally[k]; winner = k; }
+  });
+
+  const r = c.results[winner];
+  document.getElementById("result-tag").textContent = r.tag;
+  document.getElementById("result-title").textContent = r.title;
+  document.getElementById("result-desc").textContent = r.desc;
+  document.getElementById("result-nudge").innerHTML = r.nudge;
+  document.getElementById("restart-btn").textContent = c.restartLabel;
+  document.getElementById("print-btn").textContent = c.printLabel;
+  document.getElementById("print-header").textContent = c.title;
+  document.getElementById("print-byline").textContent = c.byline;
+}
+
+function restart() {
+  current = 0;
+  answers = [];
+  render();
+}
+
+render();
+</script>
+
+</body>
+</html>

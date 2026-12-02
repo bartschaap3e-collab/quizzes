@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Are You Still Playing the Violin, or Are You Conducting?</title>
+<style>
+  :root {
+    --cream: #FAF6EF;
+    --ink: #2B2420;
+    --accent: #2E4A3F;
+    --accent-soft: #B7CFC2;
+    --line: #E1E6DE;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--cream);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    line-height: 1.55;
+  }
+  .wrap {
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 48px 24px 80px;
+  }
+  h1, h2 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-weight: normal;
+    line-height: 1.25;
+  }
+  h1 { font-size: 27px; margin: 0 0 8px; }
+  h2 { font-size: 22px; margin: 0 0 16px; }
+  .subtitle {
+    color: #6b6258;
+    font-size: 15px;
+    margin: 0 0 36px;
+  }
+  .lang-toggle-row {
+    display: flex;
+    justify-content: flex-end;
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 20px 24px 0;
+  }
+  .lang-toggle {
+    font-size: 14px;
+    display: inline-flex;
+    gap: 4px;
+    background: var(--cream);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    padding: 4px;
+  }
+  .lang-toggle button {
+    background: none;
+    border: none;
+    color: var(--ink);
+    padding: 8px 18px;
+    border-radius: 16px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .lang-toggle button.active {
+    background: var(--accent);
+    color: #fff;
+  }
+  .progress {
+    height: 4px;
+    background: var(--line);
+    border-radius: 2px;
+    overflow: hidden;
+    margin-bottom: 32px;
+  }
+  .progress-bar {
+    height: 100%;
+    background: var(--accent);
+    width: 0%;
+    transition: width 0.3s ease;
+  }
+  .card {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 32px 28px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+  }
+  .q-count {
+    font-size: 13px;
+    color: var(--accent);
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  .options {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 24px;
+  }
+  .option {
+    text-align: left;
+    background: var(--cream);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 14px 16px;
+    font-size: 15px;
+    cursor: pointer;
+    color: var(--ink);
+    transition: border-color 0.15s, background 0.15s;
+  }
+  .option:hover {
+    border-color: var(--accent-soft);
+    background: #fff;
+  }
+  .nav {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 24px;
+    font-size: 14px;
+  }
+  .nav button {
+    background: none;
+    border: none;
+    color: #8a8178;
+    cursor: pointer;
+    font-size: 14px;
+    padding: 4px 0;
+  }
+  .nav button:disabled {
+    opacity: 0;
+    cursor: default;
+  }
+  .result-tag {
+    display: inline-block;
+    font-size: 13px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+  .result-desc {
+    font-size: 16px;
+    margin-bottom: 24px;
+  }
+  .book-nudge {
+    background: var(--cream);
+    border-left: 3px solid var(--accent);
+    padding: 16px 18px;
+    border-radius: 0 10px 10px 0;
+    font-size: 14px;
+    color: #4a4339;
+  }
+  .book-nudge strong {
+    color: var(--ink);
+  }
+  .restart {
+    margin-top: 28px;
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    padding: 12px 22px;
+    border-radius: 10px;
+    font-size: 14px;
+    cursor: pointer;
+  }
+  .restart:hover { opacity: 0.9; }
+  .hidden { display: none; }
+  .landing-copy {
+    font-size: 16px;
+    margin: 0 0 20px;
+  }
+  .landing-copy:last-of-type { margin-bottom: 28px; }
+  .book-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 28px;
+  }
+  .book-chip {
+    font-size: 13px;
+    background: var(--cream);
+    border: 1px solid var(--line);
+    padding: 8px 14px;
+    border-radius: 8px;
+    color: #4a4339;
+  }
+  .start-btn {
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    padding: 14px 26px;
+    border-radius: 10px;
+    font-size: 15px;
+    cursor: pointer;
+  }
+  .start-btn:hover { opacity: 0.9; }
+  .byline {
+    font-size: 13px;
+    color: #8a8178;
+    margin-top: 24px;
+  }
+  .print-btn {
+    margin-top: 28px;
+    margin-right: 10px;
+    background: #fff;
+    color: var(--accent);
+    border: 1px solid var(--accent);
+    padding: 12px 22px;
+    border-radius: 10px;
+    font-size: 14px;
+    cursor: pointer;
+  }
+  .print-btn:hover { background: var(--cream); }
+  .print-only { display: none; }
+  @media print {
+    .lang-toggle-row, #progress-wrap, #landing-card, #quiz-card, .print-btn, .restart { display: none !important; }
+    body { background: #fff; }
+    .wrap { padding: 20px; max-width: 100%; }
+    .card { border: none; box-shadow: none; padding: 0; }
+    .print-only { display: block; }
+    .print-header {
+      font-size: 13px;
+      color: #6b6258;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 4px;
+    }
+    .print-byline {
+      margin-top: 24px;
+      font-size: 12px;
+      color: #6b6258;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="lang-toggle-row">
+<div class="lang-toggle">
+  <button id="lang-en" class="active" onclick="setLang('en')">EN</button>
+  <button id="lang-nl" onclick="setLang('nl')">NL</button>
+</div>
+</div>
+
+<div class="wrap">
+  <h1 id="title"></h1>
+  <p class="subtitle" id="subtitle"></p>
+
+  <div class="card" id="landing-card">
+    <p class="landing-copy" id="landing-p1"></p>
+    <p class="landing-copy" id="landing-p2"></p>
+    <div class="book-row">
+      <span class="book-chip" id="book-chip-1"></span>
+    </div>
+    <button class="start-btn" id="start-btn" onclick="startQuiz()"></button>
+    <p class="byline" id="byline"></p>
+  </div>
+
+  <div class="progress hidden" id="progress-wrap"><div class="progress-bar" id="progress-bar"></div></div>
+
+  <div class="card hidden" id="quiz-card">
+    <div class="q-count" id="q-count"></div>
+    <h2 id="q-text"></h2>
+    <div class="options" id="q-options"></div>
+    <div class="nav">
+      <button id="btn-back" onclick="goBack()">&larr; <span id="back-label"></span></button>
+      <span></span>
+    </div>
+  </div>
+
+  <div class="card hidden" id="result-card">
+    <p class="print-only print-header" id="print-header"></p>
+    <div class="result-tag" id="result-tag"></div>
+    <h2 id="result-title"></h2>
+    <p class="result-desc" id="result-desc"></p>
+    <div class="book-nudge" id="result-nudge"></div>
+    <button class="restart" id="restart-btn" onclick="restart()"></button>
+    <button class="print-btn" id="print-btn" onclick="window.print()"></button>
+    <p class="print-only print-byline" id="print-byline"></p>
+  </div>
+</div>
+
+<script>
+const content = {
+  en: {
+    title: "Are You Still Playing the Violin, or Are You Conducting?",
+    subtitle: "Eight familiar management moments. No right answers — just the style you default to.",
+    backLabel: "back",
+    restartLabel: "Take it again",
+    landingP1: "You were promoted because you were the best at your previous job — not because anyone ever taught you how to do the next one. Most managers, without noticing it, keep playing their own instrument instead of learning to conduct the orchestra.",
+    landingP2: "Answer eight quick, familiar management moments and see which style you default to — Soloist, Boss, Coach, or Conductor.",
+    bookChip1: "📖 The Conductor, Not the Boss",
+    startLabel: "Start the quiz →",
+    byline: "A short exercise from Bart J. Schaap, drawn from 25 years of coaching practice and the book The Conductor, Not the Boss.",
+    printLabel: "Print my result",
+    questionCount: n => `Question ${n} of 8`,
+    questions: [
+      {
+        text: "A team member brings you a problem they could probably solve themselves. You...",
+        options: [
+          {l:"A", t:"Take it and fix it yourself — faster that way."},
+          {l:"B", t:"Tell them to just handle it, that's their job."},
+          {l:"C", t:"Step back completely and leave them fully to it."},
+          {l:"D", t:"Ask three questions that help them find their own way through it."}
+        ]
+      },
+      {
+        text: "Someone pushes back on a plan you proposed. Your first reaction?",
+        options: [
+          {l:"B", t:"Remind them who's in charge here."},
+          {l:"C", t:"Drop the plan and let the team decide instead."},
+          {l:"D", t:"Get curious about what they're seeing that you might be missing."},
+          {l:"A", t:"Explain, in more detail, why your way is right."}
+        ]
+      },
+      {
+        text: "One of your best people seems to have quietly checked out. You...",
+        options: [
+          {l:"C", t:"Assume they'll sort it out on their own and leave it."},
+          {l:"D", t:"Ask if they still see why their work matters, and really listen."},
+          {l:"A", t:"Pick up the slack yourself, without saying anything."},
+          {l:"B", t:"Give them a stern talk about performance."}
+        ]
+      },
+      {
+        text: "This quarter's numbers come in below target. In the team meeting you...",
+        options: [
+          {l:"D", t:"Reframe it as \"how close did we get\" and ask what it teaches you."},
+          {l:"A", t:"Quietly take on the extra work yourself before anyone notices."},
+          {l:"B", t:"Call it a failure and demand it doesn't happen again."},
+          {l:"C", t:"Say little and hope the team sorts itself out."}
+        ]
+      },
+      {
+        text: "Your team needs a skill nobody fully has yet. You...",
+        options: [
+          {l:"A", t:"Learn it yourself first, then show them exactly how."},
+          {l:"B", t:"Send them to a mandatory training and expect results."},
+          {l:"C", t:"Assume they'll pick it up on their own, eventually."},
+          {l:"D", t:"Build a regular, low-pressure habit of the team learning out loud together."}
+        ]
+      },
+      {
+        text: "Someone asks a loaded question like \"Don't you think this is a bit late?\" You...",
+        options: [
+          {l:"B", t:"Shut the question down — not up for discussion."},
+          {l:"C", t:"Let it pass without addressing what's really underneath it."},
+          {l:"D", t:"Name it gently — \"that sounds more like an opinion than a question. What do you actually want to know?\""},
+          {l:"A", t:"Get defensive and justify the timeline yourself."}
+        ]
+      },
+      {
+        text: "Your organization is going through real change. Your instinct is to...",
+        options: [
+          {l:"C", t:"Let the change roll out and see what happens."},
+          {l:"D", t:"Pay as much attention to trust and unwritten rules as to the org chart."},
+          {l:"A", t:"Personally handle the hardest parts of the transition yourself."},
+          {l:"B", t:"Announce the new structure and expect compliance."}
+        ]
+      },
+      {
+        text: "When you think about what actually makes you good at your role, it's mostly...",
+        options: [
+          {l:"D", t:"That you know when to step in, and when to get out of the way."},
+          {l:"A", t:"That you can still do the work better than almost anyone on your team."},
+          {l:"B", t:"That people do what you tell them."},
+          {l:"C", t:"That you give people total freedom."}
+        ]
+      }
+    ],
+    results: {
+      A: {
+        tag: "Your style",
+        title: "The Soloist",
+        desc: "You were promoted for being the best player in the room, and that instinct is still very much alive. You step in, fix it yourself, do it faster and better than you'd trust anyone else to. It feels efficient, and for a while it even works. But you're still playing the violin — just on everyone's desk at once, one at a time.",
+        nudge: "<strong>This is the exact pattern the book opens with</strong> — Robert, the best developer turned team lead, still playing solo without realizing it. Worth a read if stepping back feels harder than stepping in."
+      },
+      B: {
+        tag: "Your style",
+        title: "The Boss",
+        desc: "You lead through clarity and authority — people know exactly what's expected. That gets compliance, but rarely commitment. The risk is managing people like cogs who move for carrot or stick, while your best people increasingly want to be treated like volunteers — working because the mission is real, not because they have to.",
+        nudge: "<strong>This is exactly what the book pushes back on</strong> — Drucker's observation that people today need to be managed like volunteers, not employees. Worth a read if 'do what I say' is starting to produce quiet quitting instead of results."
+      },
+      C: {
+        tag: "Your style",
+        title: "The Coach (gone too far)",
+        desc: "You've taken self-managing teams seriously — maybe a little too literally. Stepping back without first building shared trust and ground rules doesn't produce self-direction. It produces chaos with a nice label on it.",
+        nudge: "<strong>This is exactly the warning the book gives</strong> about self-managing teams: it's a phase you build, not a switch you flip. Worth a read before you let go of more than your team is actually ready to hold."
+      },
+      D: {
+        tag: "Your style",
+        title: "The Conductor",
+        desc: "You know when to play, and when to go quiet and let someone else play instead. You lead through self-awareness, trust, and asking the right question at the right moment, not through power. That's exactly what this book is about — not becoming a perfect manager, but one who conducts instead of playing solo.",
+        nudge: "<strong>You're already living the book's core idea.</strong> The Conductor, Not the Boss goes deeper into exactly this — sorting styles, reframing, handling resistance, and leading change without losing the trust you've built."
+      }
+    }
+  },
+  nl: {
+    title: "Speel jij nog viool, of dirigeer je al?",
+    subtitle: "Acht herkenbare managementmomenten. Geen goed of fout — alleen de stijl waar jij van nature op terugvalt.",
+    backLabel: "terug",
+    restartLabel: "Nog eens doen",
+    landingP1: "Je bent gepromoveerd omdat je de beste was in je vorige rol — niet omdat iemand je ooit heeft geleerd hoe je de volgende goed doet. De meeste managers spelen, zonder het te merken, nog steeds hun eigen instrument in plaats van het orkest te dirigeren.",
+    landingP2: "Beantwoord acht korte, herkenbare managementmomenten en ontdek welke stijl je van nature hanteert — Solist, Baas, Coach, of Dirigent.",
+    bookChip1: "📖 De Dirigent, niet de Baas",
+    startLabel: "Start de quiz →",
+    byline: "Een korte oefening van Bart J. Schaap, gebaseerd op 25 jaar coachpraktijk en het boek De Dirigent, niet de Baas.",
+    printLabel: "Print mijn resultaat",
+    questionCount: n => `Vraag ${n} van 8`,
+    questions: [
+      {
+        text: "Een teamlid komt bij je met een probleem dat hij of zij waarschijnlijk zelf had kunnen oplossen. Jij...",
+        options: [
+          {l:"A", t:"Pakt het over en lost het zelf op — sneller zo."},
+          {l:"B", t:"Zegt dat diegene het gewoon zelf moet regelen, dat is zijn taak."},
+          {l:"C", t:"Trekt je volledig terug en laat het helemaal aan hen over."},
+          {l:"D", t:"Stelt drie vragen die hen helpen er zelf uit te komen."}
+        ]
+      },
+      {
+        text: "Iemand reageert kritisch op een plan dat je voorstelde. Je eerste reactie?",
+        options: [
+          {l:"B", t:"Herinnert eraan wie hier de leiding heeft."},
+          {l:"C", t:"Laat het plan vallen en laat het team zelf beslissen."},
+          {l:"D", t:"Wordt nieuwsgierig naar wat de ander ziet dat jij misschien mist."},
+          {l:"A", t:"Leg nog gedetailleerder uit waarom jouw aanpak klopt."}
+        ]
+      },
+      {
+        text: "Een van je beste mensen lijkt er stilletjes mee gestopt te zijn. Jij...",
+        options: [
+          {l:"C", t:"Gaat ervan uit dat het vanzelf wel goedkomt en laat het zo."},
+          {l:"D", t:"Vraagt of hij of zij nog ziet waarom het werk ertoe doet, en luistert echt."},
+          {l:"A", t:"Neemt het extra werk zelf over, zonder er iets over te zeggen."},
+          {l:"B", t:"Geeft een stevig gesprek over prestaties."}
+        ]
+      },
+      {
+        text: "De cijfers van dit kwartaal vallen tegen. In het teamoverleg...",
+        options: [
+          {l:"D", t:"Herkader je het als \"hoe dicht kwamen we erbij\" en vraag je wat het leert."},
+          {l:"A", t:"Neem je stilletjes het extra werk zelf op je, voordat iemand het merkt."},
+          {l:"B", t:"Noem je het een mislukking en eis je dat het niet weer gebeurt."},
+          {l:"C", t:"Zeg je weinig en hoop je dat het team het zelf oplost."}
+        ]
+      },
+      {
+        text: "Je team heeft een vaardigheid nodig die nog niemand volledig beheerst. Jij...",
+        options: [
+          {l:"A", t:"Leert het eerst zelf, en laat dan precies zien hoe het moet."},
+          {l:"B", t:"Stuurt iedereen naar een verplichte training en verwacht resultaat."},
+          {l:"C", t:"Gaat ervan uit dat ze het vanzelf wel oppikken, ooit."},
+          {l:"D", t:"Bouwt een vast, laagdrempelig moment waarop het team hardop samen leert."}
+        ]
+      },
+      {
+        text: "Iemand stelt een geladen vraag als \"Vind je zelf ook niet dat dit een beetje laat is?\" Jij...",
+        options: [
+          {l:"B", t:"Kapt de vraag af — niet bespreekbaar."},
+          {l:"C", t:"Laat het gaan, zonder in te gaan op wat er werkelijk speelt."},
+          {l:"D", t:"Benoemt het zachtjes — \"dat klinkt meer als een oordeel dan een vraag. Wat wil je eigenlijk weten?\""},
+          {l:"A", t:"Wordt defensief en verdedigt zelf de planning."}
+        ]
+      },
+      {
+        text: "Je organisatie gaat door een echte verandering. Je instinct is om...",
+        options: [
+          {l:"C", t:"De verandering gewoon te laten gebeuren en af te wachten."},
+          {l:"D", t:"Net zoveel aandacht te geven aan vertrouwen en ongeschreven regels als aan het org-schema."},
+          {l:"A", t:"De moeilijkste delen van de transitie zelf op te vangen."},
+          {l:"B", t:"De nieuwe structuur aan te kondigen en naleving te verwachten."}
+        ]
+      },
+      {
+        text: "Als je nadenkt over wat je eigenlijk goed maakt in je rol, is dat vooral...",
+        options: [
+          {l:"D", t:"Dat je weet wanneer je moet instappen, en wanneer je opzij moet gaan."},
+          {l:"A", t:"Dat je het werk nog steeds beter kan dan bijna iedereen in je team."},
+          {l:"B", t:"Dat mensen doen wat jij zegt."},
+          {l:"C", t:"Dat je mensen volledige vrijheid geeft."}
+        ]
+      }
+    ],
+    results: {
+      A: {
+        tag: "Jouw stijl",
+        title: "De Solist",
+        desc: "Je bent gepromoveerd omdat je de beste speler in de ruimte was, en dat instinct leeft nog volop. Je grijpt in, lost het zelf op, doet het zelf sneller en beter dan je een ander zou toevertrouwen. Het voelt efficiënt, en een tijdje werkt het ook. Maar je speelt nog steeds viool — alleen nu op het bureau van iedereen tegelijk, om de beurt.",
+        nudge: "<strong>Dit is precies het patroon waarmee het boek opent</strong> — Robert, de beste developer die teamlead werd en zonder het te merken solo bleef spelen. De moeite waard als loslaten lastiger voelt dan ingrijpen."
+      },
+      B: {
+        tag: "Jouw stijl",
+        title: "De Baas",
+        desc: "Je stuurt via duidelijkheid en gezag — mensen weten precies wat er verwacht wordt. Dat levert naleving op, zelden betrokkenheid. Het risico: mensen managen als radertjes die bewegen op wortel en stok, terwijl je beste mensen steeds meer behandeld willen worden als vrijwilligers — die werken omdat de missie echt is, niet omdat het moet.",
+        nudge: "<strong>Dit is precies waar het boek tegenin gaat</strong> — Druckers observatie dat mensen nu gemanaged moeten worden als vrijwilligers, niet als werknemers. De moeite waard als \"doe wat ik zeg\" langzaam quiet quitting oplevert in plaats van resultaat."
+      },
+      C: {
+        tag: "Jouw stijl",
+        title: "De Coach (te ver doorgeslagen)",
+        desc: "Je neemt zelfsturende teams serieus — misschien iets te letterlijk. Loslaten zonder eerst gedeeld vertrouwen en spelregels op te bouwen, levert geen zelfsturing op. Het levert chaos op met een mooi label erop.",
+        nudge: "<strong>Dit is precies de waarschuwing die het boek geeft</strong> over zelfsturende teams: het is een fase die je opbouwt, geen knop die je omzet. De moeite waard voordat je meer loslaat dan je team eigenlijk al aankan."
+      },
+      D: {
+        tag: "Jouw stijl",
+        title: "De Dirigent",
+        desc: "Je weet wanneer je moet spelen, en wanneer je moet zwijgen en een ander moet laten spelen. Je stuurt niet op macht, maar op zelfkennis, vertrouwen en de juiste vraag op het juiste moment. Precies daar gaat dit boek over — geen perfecte manager worden, maar een manager die dirigeert in plaats van solo speelt.",
+        nudge: "<strong>Je leeft de kernboodschap van het boek al.</strong> De Dirigent, niet de Baas gaat dieper in op precies dit — sorteerstijlen, herkaderen, omgaan met weerstand, en verandering leiden zonder het opgebouwde vertrouwen te verliezen."
+      }
+    }
+  }
+};
+
+let lang = "en";
+let current = 0;
+let answers = [];
+let screen = "landing";
+
+function setLang(l) {
+  lang = l;
+  document.getElementById("lang-en").classList.toggle("active", l === "en");
+  document.getElementById("lang-nl").classList.toggle("active", l === "nl");
+  render();
+}
+
+function startQuiz() {
+  screen = "quiz";
+  current = 0;
+  answers = [];
+  document.getElementById("landing-card").classList.add("hidden");
+  document.getElementById("progress-wrap").classList.remove("hidden");
+  render();
+}
+
+function render() {
+  const c = content[lang];
+  document.getElementById("title").textContent = c.title;
+  document.getElementById("subtitle").textContent = c.subtitle;
+  document.getElementById("back-label").textContent = c.backLabel;
+  document.getElementById("landing-p1").textContent = c.landingP1;
+  document.getElementById("landing-p2").textContent = c.landingP2;
+  document.getElementById("book-chip-1").textContent = c.bookChip1;
+  document.getElementById("start-btn").textContent = c.startLabel;
+  document.getElementById("byline").textContent = c.byline;
+
+  if (screen === "landing") {
+    return;
+  }
+
+  if (current >= c.questions.length) {
+    showResult();
+    return;
+  }
+
+  document.getElementById("quiz-card").classList.remove("hidden");
+  document.getElementById("result-card").classList.add("hidden");
+
+  const q = c.questions[current];
+  document.getElementById("q-count").textContent = c.questionCount(current + 1);
+  document.getElementById("q-text").textContent = q.text;
+  document.getElementById("progress-bar").style.width = ((current) / c.questions.length * 100) + "%";
+
+  const optsDiv = document.getElementById("q-options");
+  optsDiv.innerHTML = "";
+  q.options.forEach(opt => {
+    const btn = document.createElement("button");
+    btn.className = "option";
+    btn.textContent = opt.t;
+    btn.onclick = () => selectAnswer(opt.l);
+    optsDiv.appendChild(btn);
+  });
+
+  document.getElementById("btn-back").disabled = current === 0;
+}
+
+function selectAnswer(letter) {
+  answers[current] = letter;
+  current++;
+  render();
+}
+
+function goBack() {
+  if (current > 0) {
+    current--;
+    render();
+  }
+}
+
+function showResult() {
+  const c = content[lang];
+  document.getElementById("quiz-card").classList.add("hidden");
+  document.getElementById("result-card").classList.remove("hidden");
+  document.getElementById("progress-bar").style.width = "100%";
+
+  const tally = { A: 0, B: 0, C: 0, D: 0 };
+  answers.forEach(a => tally[a]++);
+  let winner = "A";
+  let max = -1;
+  ["A","B","C","D"].forEach(k => {
+    if (tally[k] > max) { max = tally[k]; winner = k; }
+  });
+
+  const r = c.results[winner];
+  document.getElementById("result-tag").textContent = r.tag;
+  document.getElementById("result-title").textContent = r.title;
+  document.getElementById("result-desc").textContent = r.desc;
+  document.getElementById("result-nudge").innerHTML = r.nudge;
+  document.getElementById("restart-btn").textContent = c.restartLabel;
+  document.getElementById("print-btn").textContent = c.printLabel;
+  document.getElementById("print-header").textContent = c.title;
+  document.getElementById("print-byline").textContent = c.byline;
+}
+
+function restart() {
+  current = 0;
+  answers = [];
+  render();
+}
+
+render();
+</script>
+
+</body>
+</html>

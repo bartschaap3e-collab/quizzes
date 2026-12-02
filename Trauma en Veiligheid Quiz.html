@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>What Does Your Nervous System Do When It Doesn't Feel Safe?</title>
+<style>
+  :root {
+    --cream: #FAF6EF;
+    --ink: #2B2420;
+    --accent: #4F6D5A;
+    --accent-soft: #BFD3C4;
+    --line: #E2E9E2;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--cream);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    line-height: 1.55;
+  }
+  .wrap {
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 48px 24px 80px;
+  }
+  h1, h2 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-weight: normal;
+    line-height: 1.25;
+  }
+  h1 { font-size: 28px; margin: 0 0 8px; }
+  h2 { font-size: 22px; margin: 0 0 16px; }
+  .subtitle {
+    color: #6b6258;
+    font-size: 15px;
+    margin: 0 0 36px;
+  }
+  .lang-toggle-row {
+    display: flex;
+    justify-content: flex-end;
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 20px 24px 0;
+  }
+  .lang-toggle {
+    font-size: 14px;
+    display: inline-flex;
+    gap: 4px;
+    background: var(--cream);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    padding: 4px;
+  }
+  .lang-toggle button {
+    background: none;
+    border: none;
+    color: var(--ink);
+    padding: 8px 18px;
+    border-radius: 16px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .lang-toggle button.active {
+    background: var(--accent);
+    color: #fff;
+  }
+  .progress {
+    height: 4px;
+    background: var(--line);
+    border-radius: 2px;
+    overflow: hidden;
+    margin-bottom: 32px;
+  }
+  .progress-bar {
+    height: 100%;
+    background: var(--accent);
+    width: 12.5%;
+    transition: width 0.3s ease;
+  }
+  .card {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 32px 28px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+  }
+  .q-count {
+    font-size: 13px;
+    color: var(--accent);
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  .options {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 24px;
+  }
+  .option {
+    text-align: left;
+    background: var(--cream);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 14px 16px;
+    font-size: 15px;
+    cursor: pointer;
+    color: var(--ink);
+    transition: border-color 0.15s, background 0.15s;
+  }
+  .option:hover {
+    border-color: var(--accent-soft);
+    background: #fff;
+  }
+  .nav {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 24px;
+    font-size: 14px;
+  }
+  .nav button {
+    background: none;
+    border: none;
+    color: #8a8178;
+    cursor: pointer;
+    font-size: 14px;
+    padding: 4px 0;
+  }
+  .nav button:disabled {
+    opacity: 0;
+    cursor: default;
+  }
+  .result-tag {
+    display: inline-block;
+    font-size: 13px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+  .result-desc {
+    font-size: 16px;
+    margin-bottom: 24px;
+  }
+  .book-nudge {
+    background: var(--cream);
+    border-left: 3px solid var(--accent);
+    padding: 16px 18px;
+    border-radius: 0 10px 10px 0;
+    font-size: 14px;
+    color: #4a4339;
+  }
+  .book-nudge strong {
+    color: var(--ink);
+  }
+  .restart {
+    margin-top: 28px;
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    padding: 12px 22px;
+    border-radius: 10px;
+    font-size: 14px;
+    cursor: pointer;
+  }
+  .restart:hover { opacity: 0.9; }
+  .hidden { display: none; }
+  .landing-copy {
+    font-size: 16px;
+    margin: 0 0 20px;
+  }
+  .landing-copy:last-of-type { margin-bottom: 28px; }
+  .book-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 28px;
+  }
+  .book-chip {
+    font-size: 13px;
+    background: var(--cream);
+    border: 1px solid var(--line);
+    padding: 8px 14px;
+    border-radius: 8px;
+    color: #4a4339;
+  }
+  .start-btn {
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    padding: 14px 26px;
+    border-radius: 10px;
+    font-size: 15px;
+    cursor: pointer;
+  }
+  .start-btn:hover { opacity: 0.9; }
+  .byline {
+    font-size: 13px;
+    color: #8a8178;
+    margin-top: 24px;
+  }
+  .print-btn {
+    margin-top: 28px;
+    margin-right: 10px;
+    background: #fff;
+    color: var(--accent);
+    border: 1px solid var(--accent);
+    padding: 12px 22px;
+    border-radius: 10px;
+    font-size: 14px;
+    cursor: pointer;
+  }
+  .print-btn:hover { background: var(--cream); }
+  .print-only { display: none; }
+  @media print {
+    .lang-toggle-row, #progress-wrap, #landing-card, #quiz-card, .print-btn, .restart { display: none !important; }
+    body { background: #fff; }
+    .wrap { padding: 20px; max-width: 100%; }
+    .card { border: none; box-shadow: none; padding: 0; }
+    .print-only { display: block; }
+    .print-header {
+      font-size: 13px;
+      color: #6b6258;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 4px;
+    }
+    .print-byline {
+      margin-top: 24px;
+      font-size: 12px;
+      color: #6b6258;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="lang-toggle-row">
+<div class="lang-toggle">
+  <button id="lang-en" class="active" onclick="setLang('en')">EN</button>
+  <button id="lang-nl" onclick="setLang('nl')">NL</button>
+</div>
+</div>
+
+<div class="wrap">
+  <h1 id="title"></h1>
+  <p class="subtitle" id="subtitle"></p>
+
+  <div class="card" id="landing-card">
+    <p class="landing-copy" id="landing-p1"></p>
+    <p class="landing-copy" id="landing-p2"></p>
+    <div class="book-row">
+      <span class="book-chip" id="book-chip-1"></span>
+      <span class="book-chip" id="book-chip-2"></span>
+    </div>
+    <button class="start-btn" id="start-btn" onclick="startQuiz()"></button>
+    <p class="byline" id="byline"></p>
+  </div>
+
+  <div class="progress hidden" id="progress-wrap"><div class="progress-bar" id="progress-bar"></div></div>
+
+  <div class="card hidden" id="quiz-card">
+    <div class="q-count" id="q-count"></div>
+    <h2 id="q-text"></h2>
+    <div class="options" id="q-options"></div>
+    <div class="nav">
+      <button id="btn-back" onclick="goBack()">&larr; <span id="back-label"></span></button>
+      <span></span>
+    </div>
+  </div>
+
+  <div class="card hidden" id="result-card">
+    <p class="print-only print-header" id="print-header"></p>
+    <div class="result-tag" id="result-tag"></div>
+    <h2 id="result-title"></h2>
+    <p class="result-desc" id="result-desc"></p>
+    <div class="book-nudge" id="result-nudge"></div>
+    <button class="restart" id="restart-btn" onclick="restart()"></button>
+    <button class="print-btn" id="print-btn" onclick="window.print()"></button>
+    <p class="print-only print-byline" id="print-byline"></p>
+  </div>
+</div>
+
+<script>
+const content = {
+  en: {
+    title: "What Does Your Nervous System Do When It Doesn't Feel Safe?",
+    subtitle: "Eight gentle questions about the moments that don't feel safe — not a diagnosis, just a kinder look at a pattern your body already knows.",
+    backLabel: "back",
+    restartLabel: "Take it again",
+    landingP1: "A quick note before you start: this is a short self-reflection exercise, not a screening tool, a diagnosis, or a substitute for professional support. If you're dealing with serious or complex symptoms, a trauma-trained therapist is the right next step — this quiz is meant as a gentle mirror, not a measurement.",
+    landingP2: "Long before you ever had a word for it, your body already had a strategy for feeling unsafe — fighting, fleeing, freezing, or smoothing things over to keep the peace. None of these are flaws. They're what a nervous system does when it's trying, as hard as it can, to protect you. Answer eight everyday scenarios and get a warmer look at the pattern that's probably been running quietly in the background for years — plus where it's explored further in the book that inspired this quiz.",
+    bookChip1: "📖 De Innerlijke Terugkeer: Trauma en Veiligheid (Trauma and Safety)",
+    bookChip2: "🌿 A gentle self-reflection exercise, not a diagnosis",
+    startLabel: "Start the quiz →",
+    byline: "A gentle self-reflection exercise from Bart Schaap, drawing on his background in psychotherapy and the nervous-system research of Bessel van der Kolk, Peter Levine, Stephen Porges, and Pete Walker.",
+    printLabel: "Print my result",
+    questionCount: n => `Question ${n} of 8`,
+    questions: [
+      {
+        text: "When a conversation suddenly turns tense, your body tends to...",
+        options: [
+          {l:"A", t:"Flare up and go on the offensive, wanting to push back before you've even thought it through."},
+          {l:"B", t:"Look for the nearest exit, literally or figuratively — a reason to step away, check your phone, end the call."},
+          {l:"C", t:"Go quiet and still, like your mind just stops. The right words show up ten minutes later, if at all."},
+          {l:"D", t:"Start smoothing it over fast — agreeing, apologizing, anything to bring the temperature back down."}
+        ]
+      },
+      {
+        text: "Someone important to you seems disappointed in something you did. Your first instinct is to...",
+        options: [
+          {l:"B", t:"Want to physically remove yourself from the room before the conversation even really starts."},
+          {l:"C", t:"Feel strangely numb, almost like you're watching the moment happen from a small distance."},
+          {l:"D", t:"Immediately start explaining, apologizing, or offering to fix it — whatever makes the disappointment go away."},
+          {l:"A", t:"Get defensive fast, ready to argue your case and prove exactly why it wasn't your fault."}
+        ]
+      },
+      {
+        text: "You're in a meeting, or a family gathering, and the tone suddenly turns critical, aimed loosely at you. You...",
+        options: [
+          {l:"C", t:"Blank out for a second — your thoughts go strangely quiet, and you can't quite land on a response."},
+          {l:"D", t:"Nod along, agree faster than you mean to, and look for a way to ease the mood."},
+          {l:"A", t:"Feel your jaw tighten and come out swinging, pushing back to set the record straight."},
+          {l:"B", t:"Start mentally planning your exit — when you can leave, what excuse you'd give."}
+        ]
+      },
+      {
+        text: "A text or email lands that you can tell is annoyed, even angry. Before you've even opened it fully, you...",
+        options: [
+          {l:"D", t:"Start drafting an apology in your head, even though you're not sure yet what you did wrong."},
+          {l:"A", t:"Feel a flash of real irritation and fire back just as sharp, maybe sharper than it deserves."},
+          {l:"B", t:"Put the phone down and find something else to do first — anything to put off opening it fully."},
+          {l:"C", t:"Feel your mind go blank, staring at the screen without actually processing the words."}
+        ]
+      },
+      {
+        text: "Someone cuts you off mid-sentence, more than once, in a group setting. You...",
+        options: [
+          {l:"A", t:"Get a little confrontational, raising your voice or cutting back in to hold your ground."},
+          {l:"B", t:"Quietly stop trying to speak and mentally check out of the conversation instead."},
+          {l:"C", t:"Notice your mind just stops forming the sentence you were about to say."},
+          {l:"D", t:"Let it go immediately, maybe even nod along, so it doesn't turn into a bigger thing."}
+        ]
+      },
+      {
+        text: "You've made a small mistake at work and you're about to tell your manager. Walking over, you notice you...",
+        options: [
+          {l:"B", t:"Keep finding one more task to finish first — anything to delay actually having the conversation."},
+          {l:"C", t:"Feel strangely flat and far away, like you're narrating the moment instead of living it."},
+          {l:"D", t:"Already have an apology, and a plan to make it up to them, rehearsed before you've even knocked."},
+          {l:"A", t:"Go straight on the offensive, already rehearsing your defense before you've even knocked."}
+        ]
+      },
+      {
+        text: "A partner or close friend raises their voice at you, even briefly. In that moment you...",
+        options: [
+          {l:"C", t:"Go still and quiet, almost like you're waiting it out rather than responding."},
+          {l:"D", t:"Soften instantly, saying what you think will calm them down, even if it's not quite how you feel."},
+          {l:"A", t:"Get confrontational fast, your voice rising to match theirs almost before you decide to."},
+          {l:"B", t:"Feel a strong pull to physically leave the room, or the conversation, as fast as possible."}
+        ]
+      },
+      {
+        text: "Looking back at times you've felt criticized or cornered, the pattern that shows up most for you is that you...",
+        options: [
+          {l:"D", t:"Agreed, apologized, or went along with it faster than you actually meant to."},
+          {l:"A", t:"Pushed back harder, and more aggressively, than the moment actually called for."},
+          {l:"B", t:"Found a reason to leave, end the conversation, or just disappear from the situation."},
+          {l:"C", t:"Went quiet, blank, or strangely distant, and only found your words long after it was over."}
+        ]
+      }
+    ],
+    results: {
+      A: {
+        tag: "Your protective pattern",
+        title: "The Guardian",
+        desc: "When things feel unsafe, your nervous system's first move is to stand its ground — sharpen, push back, make itself heard. It's not a temper problem; it's a body that learned, somewhere along the way, that fighting back kept you safer than going quiet. The risk is that this readiness to defend can show up even when nothing's actually attacking you, turning ordinary friction into a battle before you've had the chance to check whether one's really needed.",
+        nudge: "<strong>This is straight out of the second chapter of Trauma en Veiligheid</strong>, on the four survival responses — fight included. The book doesn't ask you to switch this off; it shows you how to recognize it fast enough to choose, rather than react."
+      },
+      B: {
+        tag: "Your protective pattern",
+        title: "The Navigator",
+        desc: "Your nervous system's instinct, when things feel unsafe, is to find the way out — physically leaving, staying busy, or quietly checking out of a moment that feels like too much. It's not avoidance for its own sake; it's a body that learned early that distance was safer than staying in the room. The risk is that this habit of moving away can kick in even when staying, and facing the thing, might actually be the safer choice now.",
+        nudge: "<strong>This is exactly the territory Trauma en Veiligheid maps in its chapters on the polyvagal ladder and small, safe steps</strong> — learning to recognize the urge to flee, and building enough safety to stay, one small dose at a time."
+      },
+      C: {
+        tag: "Your protective pattern",
+        title: "The Still One",
+        desc: "When things turn unsafe, your nervous system's oldest move is to go still — thoughts slow down, words don't come, and part of you feels like it's watching from a short distance rather than fully here. This isn't weakness and it isn't you failing to cope. It's the oldest survival strategy the body has, deployed the moment fighting or fleeing didn't feel like real options. The risk is that this stillness can feel like being stuck, long after the moment that triggered it has passed.",
+        nudge: "<strong>This is the heart of the chapter on the polyvagal ladder in Trauma en Veiligheid</strong> — the book walks through exactly how a frozen nervous system climbs back toward safety, rung by rung, through movement first."
+      },
+      D: {
+        tag: "Your protective pattern",
+        title: "The Peacemaker",
+        desc: "Your nervous system's instinct, when things feel unsafe, is to smooth things over — agree fast, apologize before you're even sure what for, make sure the other person is okay before you've checked in with yourself. It's not weakness or people-pleasing for its own sake; it's a body that learned that keeping the peace was the safest way through. The risk is that this habit of appeasing can run so automatically that your own feelings and boundaries get left out of the room entirely.",
+        nudge: "<strong>This is exactly what Trauma en Veiligheid calls the fawn response</strong> — the book's chapter on boundaries as body language speaks directly to learning to notice your own signals again, before you smooth them away."
+      }
+    }
+  },
+  nl: {
+    title: "Wat doet jouw zenuwstelsel als het zich onveilig voelt?",
+    subtitle: "Acht zachte vragen over momenten die niet veilig voelen — geen diagnose, gewoon een vriendelijkere blik op een patroon dat je lichaam al kent.",
+    backLabel: "terug",
+    restartLabel: "Nog eens doen",
+    landingP1: "Even een opmerking vooraf: dit is een korte zelfreflectie-oefening, geen screeningsinstrument, diagnose, of vervanging voor professionele hulp. Heb je te maken met serieuze of complexe klachten, dan is een traumatherapeut de juiste volgende stap — deze quiz is bedoeld als een zachte spiegel, geen meetinstrument.",
+    landingP2: "Lang voordat je er een woord voor had, had je lichaam al een strategie voor onveiligheid — vechten, vluchten, bevriezen, of de boel gladstrijken om de vrede te bewaren. Geen van deze is een gebrek. Het is wat een zenuwstelsel doet wanneer het, zo goed als het kan, jou proberen te beschermen. Beantwoord acht alledaagse scenario's en krijg een warmere kijk op het patroon dat waarschijnlijk al jaren stilletjes op de achtergrond draait — plus waar het verder wordt uitgewerkt in het boek dat deze quiz inspireerde.",
+    bookChip1: "📖 De Innerlijke Terugkeer: Trauma en Veiligheid",
+    bookChip2: "🌿 Een zachte zelfreflectie-oefening, geen diagnose",
+    startLabel: "Start de quiz →",
+    byline: "Een zachte zelfreflectie-oefening van Bart Schaap, gebaseerd op zijn achtergrond in psychotherapie en het werk van Bessel van der Kolk, Peter Levine, Stephen Porges en Pete Walker over het zenuwstelsel.",
+    printLabel: "Print mijn resultaat",
+    questionCount: n => `Vraag ${n} van 8`,
+    questions: [
+      {
+        text: "Als een gesprek plotseling gespannen wordt, doet jouw lichaam meestal het volgende:",
+        options: [
+          {l:"A", t:"Meteen fel reageren en in de aanval gaan — terugduwen, nog voordat je er goed over hebt nagedacht."},
+          {l:"B", t:"Op zoek gaan naar de dichtstbijzijnde uitweg, letterlijk of figuurlijk — een reden om weg te lopen, je telefoon te checken, het gesprek te beëindigen."},
+          {l:"C", t:"Stil en roerloos worden, alsof je gedachten even stoppen. De juiste woorden komen pas tien minuten later, als ze al komen."},
+          {l:"D", t:"Meteen alles gladstrijken — instemmen, je verontschuldigen, wat dan ook om de spanning te laten zakken."}
+        ]
+      },
+      {
+        text: "Iemand die belangrijk voor je is, lijkt teleurgesteld over iets wat je deed. Je eerste reactie is om...",
+        options: [
+          {l:"B", t:"Jezelf fysiek uit de ruimte willen halen, nog voordat het gesprek goed op gang komt."},
+          {l:"C", t:"Je vreemd verdoofd voelen, bijna alsof je het moment van een afstandje zit te bekijken."},
+          {l:"D", t:"Meteen beginnen te verklaren, je te verontschuldigen, of aan te bieden het goed te maken — wat de teleurstelling maar laat verdwijnen."},
+          {l:"A", t:"Meteen fel in de verdediging schieten, klaar om te bewijzen dat het niet jouw schuld was."}
+        ]
+      },
+      {
+        text: "Je bent in een vergadering, of op een familiefeest, en de toon slaat plotseling om naar kritisch, losjes richting jou. Jij...",
+        options: [
+          {l:"C", t:"Valt even helemaal stil — je gedachten worden vreemd leeg, en je komt niet op een reactie."},
+          {l:"D", t:"Knikt mee, stemt sneller in dan je eigenlijk wilt, en zoekt een manier om de sfeer te verzachten."},
+          {l:"A", t:"Voelt je kaak verstrakken en komt meteen fel terug om de zaken recht te zetten."},
+          {l:"B", t:"Begint in gedachten je vertrek te plannen — wanneer je weg kunt, welk excuus je zou geven."}
+        ]
+      },
+      {
+        text: "Er komt een appje of mail binnen waarvan je meteen voelt dat die geïrriteerd, of zelfs boos, is. Nog voordat je hem helemaal hebt gelezen, ga je...",
+        options: [
+          {l:"D", t:"In je hoofd al een verontschuldiging opstellen, terwijl je nog niet eens weet wat je fout deed."},
+          {l:"A", t:"Voelt een flits van irritatie en reageert meteen net zo scherp terug, misschien scherper dan nodig is."},
+          {l:"B", t:"Je telefoon wegleggen en eerst iets anders zoeken om te doen — wat dan ook om het lezen uit te stellen."},
+          {l:"C", t:"Je hoofd voelen leeglopen, terwijl je naar het scherm staart zonder de woorden echt te verwerken."}
+        ]
+      },
+      {
+        text: "Iemand onderbreekt je midden in een zin, meer dan eens, in een groep. Jij...",
+        options: [
+          {l:"A", t:"Wordt een beetje confronterend, verheft je stem of breekt net zo stevig terug in om je grond te houden."},
+          {l:"B", t:"Stopt stilletjes met proberen te spreken en haakt in gedachten af."},
+          {l:"C", t:"Merkt dat je gedachten simpelweg stoppen met de zin vormen die je wilde zeggen."},
+          {l:"D", t:"Laat het meteen gaan, knikt misschien zelfs mee, zodat het geen groter ding wordt."}
+        ]
+      },
+      {
+        text: "Je hebt een kleine fout gemaakt op je werk en loopt naar je manager om het te vertellen. Onderweg merk je dat je...",
+        options: [
+          {l:"B", t:"Steeds nog één taakje eerst wilt afronden — wat dan ook om het gesprek nog even uit te stellen."},
+          {l:"C", t:"Je vreemd vlak en ver weg voelt, alsof je het moment verslaat in plaats van het te beleven."},
+          {l:"D", t:"Al een verontschuldiging, en een plan om het goed te maken, hebt ingestudeerd voordat je zelfs hebt aangeklopt."},
+          {l:"A", t:"Meteen fel in de verdediging schiet, en bereidt je verdediging al voor, nog voordat je hebt aangeklopt."}
+        ]
+      },
+      {
+        text: "Een partner of goede vriend verheft, zelfs kort, de stem tegen je. Op dat moment...",
+        options: [
+          {l:"C", t:"Word je stil en roerloos, bijna alsof je het uitzit in plaats van te reageren."},
+          {l:"D", t:"Verzacht je meteen, zeg je wat volgens jou zal kalmeren, ook als het niet helemaal is wat je voelt."},
+          {l:"A", t:"Wordt meteen confronterend, je stem gaat omhoog om die van hen te evenaren, nog voordat je het besluit."},
+          {l:"B", t:"Voel je een sterke drang om de ruimte, of het gesprek, zo snel mogelijk fysiek te verlaten."}
+        ]
+      },
+      {
+        text: "Als je terugkijkt op momenten dat je je bekritiseerd of in de hoek gedreven voelde, is het patroon dat het vaakst terugkomt dat je...",
+        options: [
+          {l:"D", t:"Instemde, je verontschuldigde, of meeging, sneller dan je eigenlijk wilde."},
+          {l:"A", t:"Harder, en feller, terugduwde dan het moment eigenlijk vroeg."},
+          {l:"B", t:"Een reden vond om weg te gaan, het gesprek te beëindigen, of simpelweg te verdwijnen uit de situatie."},
+          {l:"C", t:"Stil, leeg, of vreemd afstandelijk werd, en je woorden pas lang daarna terugvond."}
+        ]
+      }
+    ],
+    results: {
+      A: {
+        tag: "Jouw beschermende patroon",
+        title: "De Wachter",
+        desc: "Als het onveilig aanvoelt, is de eerste beweging van jouw zenuwstelsel: in de houding gaan staan. Scherp worden, terugduwen, gehoord worden. Dat is geen karakterfout — het is een lichaam dat ooit leerde dat terugvechten veiliger was dan je stil houden. Het risico: die paraatheid springt soms ook aan wanneer er helemaal niets aanvalt, en maakt zo van gewone wrijving meteen een gevecht, voordat je de kans kreeg om te checken of dat nodig was.",
+        nudge: "<strong>Dit is precies waar hoofdstuk 2 van Trauma en Veiligheid over gaat</strong> — de vier overlevingsresponsen, vechten incluis. Het boek vraagt niet om dit uit te zetten, maar laat zien hoe je het snel genoeg herkent om te kiezen in plaats van te reageren."
+      },
+      B: {
+        tag: "Jouw beschermende patroon",
+        title: "De Navigator",
+        desc: "Het instinct van jouw zenuwstelsel, zodra iets onveilig voelt, is de uitweg zoeken — letterlijk weggaan, jezelf druk maken, of stilletjes afhaken uit een moment dat te veel wordt. Dat is geen ontwijkgedrag om het ontwijken — het is een lichaam dat ooit leerde dat afstand veiliger was dan blijven. Het risico: die neiging om weg te bewegen slaat soms ook aan wanneer blijven, en het echt aangaan, nu juist de veiligere keuze zou zijn.",
+        nudge: "<strong>Dit is exact het terrein dat Trauma en Veiligheid in kaart brengt bij de polyvagale ladder en de kleine, veilige stappen</strong> — leren herkennen wanneer je wilt vluchten, en genoeg veiligheid opbouwen om, stap voor stap, te blijven."
+      },
+      C: {
+        tag: "Jouw beschermende patroon",
+        title: "De Stille",
+        desc: "Als het onveilig wordt, is de oudste beweging van jouw zenuwstelsel: stil worden. Gedachten vertragen, woorden komen niet, en een deel van jou kijkt bijna van op afstand toe in plaats van er helemaal bij te zijn. Dit is geen zwakte en geen falen om ermee om te gaan — het is de oudste overlevingsstrategie die het lichaam heeft, ingezet op het moment dat vechten of vluchten geen echte optie leek. Het risico: die stilte kan voelen als vastzitten, lang na het moment dat het triggerde.",
+        nudge: "<strong>Dit is de kern van het hoofdstuk over de polyvagale ladder in Trauma en Veiligheid</strong> — het boek laat precies zien hoe een bevroren zenuwstelsel trede voor trede teruggroeit naar veiligheid, eerst via beweging."
+      },
+      D: {
+        tag: "Jouw beschermende patroon",
+        title: "De Vredestichter",
+        desc: "Het instinct van jouw zenuwstelsel, zodra iets onveilig voelt, is de boel gladstrijken — snel instemmen, je verontschuldigen voordat je weet waarvoor, zorgen dat de ander zich goed voelt nog voordat je bij jezelf hebt gecheckt. Dat is geen zwakte of overdreven aardig zijn — het is een lichaam dat leerde dat de vrede bewaren de veiligste weg was. Het risico: dat gladstrijken kan zo automatisch gaan dat je eigen gevoel en grenzen helemaal buiten beeld blijven.",
+        nudge: "<strong>Dit is precies wat Trauma en Veiligheid de fawn-respons noemt</strong> — het hoofdstuk over grenzen als lichaamstaal gaat rechtstreeks over opnieuw leren voelen wat je voelt, voordat je het wegstrijkt."
+      }
+    }
+  }
+};
+
+let lang = "en";
+let current = 0;
+let answers = [];
+let screen = "landing";
+
+function setLang(l) {
+  lang = l;
+  document.getElementById("lang-en").classList.toggle("active", l === "en");
+  document.getElementById("lang-nl").classList.toggle("active", l === "nl");
+  render();
+}
+
+function startQuiz() {
+  screen = "quiz";
+  current = 0;
+  answers = [];
+  document.getElementById("landing-card").classList.add("hidden");
+  document.getElementById("progress-wrap").classList.remove("hidden");
+  render();
+}
+
+function render() {
+  const c = content[lang];
+  document.getElementById("title").textContent = c.title;
+  document.getElementById("subtitle").textContent = c.subtitle;
+  document.getElementById("back-label").textContent = c.backLabel;
+  document.getElementById("landing-p1").textContent = c.landingP1;
+  document.getElementById("landing-p2").textContent = c.landingP2;
+  document.getElementById("book-chip-1").textContent = c.bookChip1;
+  document.getElementById("book-chip-2").textContent = c.bookChip2;
+  document.getElementById("start-btn").textContent = c.startLabel;
+  document.getElementById("byline").textContent = c.byline;
+
+  if (screen === "landing") {
+    return;
+  }
+
+  if (current >= c.questions.length) {
+    showResult();
+    return;
+  }
+
+  document.getElementById("quiz-card").classList.remove("hidden");
+  document.getElementById("result-card").classList.add("hidden");
+
+  const q = c.questions[current];
+  document.getElementById("q-count").textContent = c.questionCount(current + 1);
+  document.getElementById("q-text").textContent = q.text;
+  document.getElementById("progress-bar").style.width = ((current) / c.questions.length * 100) + "%";
+
+  const optsDiv = document.getElementById("q-options");
+  optsDiv.innerHTML = "";
+  q.options.forEach(opt => {
+    const btn = document.createElement("button");
+    btn.className = "option";
+    btn.textContent = opt.t;
+    btn.onclick = () => selectAnswer(opt.l);
+    optsDiv.appendChild(btn);
+  });
+
+  document.getElementById("btn-back").disabled = current === 0;
+}
+
+function selectAnswer(letter) {
+  answers[current] = letter;
+  current++;
+  render();
+}
+
+function goBack() {
+  if (current > 0) {
+    current--;
+    render();
+  }
+}
+
+function showResult() {
+  const c = content[lang];
+  document.getElementById("quiz-card").classList.add("hidden");
+  document.getElementById("result-card").classList.remove("hidden");
+  document.getElementById("progress-bar").style.width = "100%";
+
+  const tally = { A: 0, B: 0, C: 0, D: 0 };
+  answers.forEach(a => tally[a]++);
+  let winner = "A";
+  let max = -1;
+  ["A","B","C","D"].forEach(k => {
+    if (tally[k] > max) { max = tally[k]; winner = k; }
+  });
+
+  const r = c.results[winner];
+  document.getElementById("result-tag").textContent = r.tag;
+  document.getElementById("result-title").textContent = r.title;
+  document.getElementById("result-desc").textContent = r.desc;
+  document.getElementById("result-nudge").innerHTML = r.nudge;
+  document.getElementById("restart-btn").textContent = c.restartLabel;
+  document.getElementById("print-btn").textContent = c.printLabel;
+  document.getElementById("print-header").textContent = c.title;
+  document.getElementById("print-byline").textContent = c.byline;
+}
+
+function restart() {
+  current = 0;
+  answers = [];
+  render();
+}
+
+render();
+</script>
+
+</body>
+</html>

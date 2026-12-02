@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>When They Say No, What Do You Actually Hear?</title>
+<style>
+  :root {
+    --cream: #FAF6EF;
+    --ink: #2B2420;
+    --accent: #6B2E3A;
+    --accent-soft: #D9B3BA;
+    --line: #EDDCDF;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--cream);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    line-height: 1.55;
+  }
+  .wrap {
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 48px 24px 80px;
+  }
+  h1, h2 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-weight: normal;
+    line-height: 1.25;
+  }
+  h1 { font-size: 28px; margin: 0 0 8px; }
+  h2 { font-size: 22px; margin: 0 0 16px; }
+  .subtitle {
+    color: #6b6258;
+    font-size: 15px;
+    margin: 0 0 36px;
+  }
+  .lang-toggle-row {
+    display: flex;
+    justify-content: flex-end;
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 20px 24px 0;
+  }
+  .lang-toggle {
+    font-size: 14px;
+    display: inline-flex;
+    gap: 4px;
+    background: var(--cream);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    padding: 4px;
+  }
+  .lang-toggle button {
+    background: none;
+    border: none;
+    color: var(--ink);
+    padding: 8px 18px;
+    border-radius: 16px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .lang-toggle button.active {
+    background: var(--accent);
+    color: #fff;
+  }
+  .progress {
+    height: 4px;
+    background: var(--line);
+    border-radius: 2px;
+    overflow: hidden;
+    margin-bottom: 32px;
+  }
+  .progress-bar {
+    height: 100%;
+    background: var(--accent);
+    width: 12.5%;
+    transition: width 0.3s ease;
+  }
+  .card {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 32px 28px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+  }
+  .q-count {
+    font-size: 13px;
+    color: var(--accent);
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  .options {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 24px;
+  }
+  .option {
+    text-align: left;
+    background: var(--cream);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 14px 16px;
+    font-size: 15px;
+    cursor: pointer;
+    color: var(--ink);
+    transition: border-color 0.15s, background 0.15s;
+  }
+  .option:hover {
+    border-color: var(--accent-soft);
+    background: #fff;
+  }
+  .nav {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 24px;
+    font-size: 14px;
+  }
+  .nav button {
+    background: none;
+    border: none;
+    color: #8a8178;
+    cursor: pointer;
+    font-size: 14px;
+    padding: 4px 0;
+  }
+  .nav button:disabled {
+    opacity: 0;
+    cursor: default;
+  }
+  .result-tag {
+    display: inline-block;
+    font-size: 13px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+  .result-desc {
+    font-size: 16px;
+    margin-bottom: 24px;
+  }
+  .book-nudge {
+    background: var(--cream);
+    border-left: 3px solid var(--accent);
+    padding: 16px 18px;
+    border-radius: 0 10px 10px 0;
+    font-size: 14px;
+    color: #4a4339;
+  }
+  .book-nudge strong {
+    color: var(--ink);
+  }
+  .restart {
+    margin-top: 28px;
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    padding: 12px 22px;
+    border-radius: 10px;
+    font-size: 14px;
+    cursor: pointer;
+  }
+  .restart:hover { opacity: 0.9; }
+  .hidden { display: none; }
+  .landing-copy {
+    font-size: 16px;
+    margin: 0 0 20px;
+  }
+  .landing-copy:last-of-type { margin-bottom: 28px; }
+  .book-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 28px;
+  }
+  .book-chip {
+    font-size: 13px;
+    background: var(--cream);
+    border: 1px solid var(--line);
+    padding: 8px 14px;
+    border-radius: 8px;
+    color: #4a4339;
+  }
+  .start-btn {
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    padding: 14px 26px;
+    border-radius: 10px;
+    font-size: 15px;
+    cursor: pointer;
+  }
+  .start-btn:hover { opacity: 0.9; }
+  .byline {
+    font-size: 13px;
+    color: #8a8178;
+    margin-top: 24px;
+  }
+  .print-btn {
+    margin-top: 28px;
+    margin-right: 10px;
+    background: #fff;
+    color: var(--accent);
+    border: 1px solid var(--accent);
+    padding: 12px 22px;
+    border-radius: 10px;
+    font-size: 14px;
+    cursor: pointer;
+  }
+  .print-btn:hover { background: var(--cream); }
+  .print-only { display: none; }
+  @media print {
+    .lang-toggle-row, #progress-wrap, #landing-card, #quiz-card, .print-btn, .restart { display: none !important; }
+    body { background: #fff; }
+    .wrap { padding: 20px; max-width: 100%; }
+    .card { border: none; box-shadow: none; padding: 0; }
+    .print-only { display: block; }
+    .print-header {
+      font-size: 13px;
+      color: #6b6258;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 4px;
+    }
+    .print-byline {
+      margin-top: 24px;
+      font-size: 12px;
+      color: #6b6258;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="lang-toggle-row">
+<div class="lang-toggle">
+  <button id="lang-en" class="active" onclick="setLang('en')">EN</button>
+  <button id="lang-nl" onclick="setLang('nl')">NL</button>
+</div>
+</div>
+
+<div class="wrap">
+  <h1 id="title"></h1>
+  <p class="subtitle" id="subtitle"></p>
+
+  <div class="card" id="landing-card">
+    <p class="landing-copy" id="landing-p1"></p>
+    <p class="landing-copy" id="landing-p2"></p>
+    <div class="book-row">
+      <span class="book-chip" id="book-chip-1"></span>
+      <span class="book-chip" id="book-chip-2"></span>
+    </div>
+    <button class="start-btn" id="start-btn" onclick="startQuiz()"></button>
+    <p class="byline" id="byline"></p>
+  </div>
+
+  <div class="progress hidden" id="progress-wrap"><div class="progress-bar" id="progress-bar"></div></div>
+
+  <div class="card hidden" id="quiz-card">
+    <div class="q-count" id="q-count"></div>
+    <h2 id="q-text"></h2>
+    <div class="options" id="q-options"></div>
+    <div class="nav">
+      <button id="btn-back" onclick="goBack()">&larr; <span id="back-label"></span></button>
+      <span></span>
+    </div>
+  </div>
+
+  <div class="card hidden" id="result-card">
+    <p class="print-only print-header" id="print-header"></p>
+    <div class="result-tag" id="result-tag"></div>
+    <h2 id="result-title"></h2>
+    <p class="result-desc" id="result-desc"></p>
+    <div class="book-nudge" id="result-nudge"></div>
+    <button class="restart" id="restart-btn" onclick="restart()"></button>
+    <button class="print-btn" id="print-btn" onclick="window.print()"></button>
+    <p class="print-only print-byline" id="print-byline"></p>
+  </div>
+</div>
+
+<script>
+const content = {
+  en: {
+    title: "When They Say No, What Do You Actually Hear?",
+    subtitle: "Eight real objection moments. No right answers — just which underlying fear you're wired to spot first.",
+    backLabel: "back",
+    restartLabel: "Take it again",
+    landingP1: "Every seller eventually hears the same handful of lines: \"I need to think about it.\" \"It's too expensive.\" \"Let me talk to my partner.\" Most sellers respond to the words. Fewer notice that the same sentence can mean five completely different things, depending on what's actually scaring the person saying it.",
+    landingP2: "Answer eight real sales-conversation moments and find out which underlying fear you're instinctively wired to spot first — and which one you're most likely to miss.",
+    bookChip1: "📖 The Objection Behind the Objection",
+    bookChip2: "🎯 For coaches, consultants & course creators",
+    startLabel: "Start the quiz →",
+    byline: "A short diagnostic exercise from Bart Schaap, drawing on his background in psychotherapy and sales psychology.",
+    printLabel: "Print my result",
+    questionCount: n => `Question ${n} of 8`,
+    questions: [
+      {
+        text: "A prospect says \"I need to think about it\" right after you've answered every question they had. Your gut read?",
+        options: [
+          {l:"A", t:"They're not confused — they're embarrassed to admit this might be bigger than they can swing right now."},
+          {l:"B", t:"They're scared of making the wrong call and being stuck with a decision they can't undo."},
+          {l:"C", t:"Deep down, they're scared of what happens if this actually works and they run out of excuses."},
+          {l:"D", t:"Saying yes would mean becoming someone who takes this seriously — and that's the scary part, not the price."}
+        ]
+      },
+      {
+        text: "A prospect who clearly makes six figures balks hard at a $3,000 price — their tone changes, they go quiet. Your gut read?",
+        options: [
+          {l:"B", t:"Money isn't the real issue — they're terrified of spending it and having nothing to show for it."},
+          {l:"C", t:"They can afford this easily — the quiet is about what happens the day it actually works."},
+          {l:"D", t:"The number is just the cover story. Spending this means admitting they're playing a bigger game now."},
+          {l:"A", t:"The reaction is too big for the number. Somewhere in there is embarrassment about needing this at all."}
+        ]
+      },
+      {
+        text: "\"I need to talk to my partner before deciding\" — but something about how they say it feels off. Your gut read?",
+        options: [
+          {l:"C", t:"They don't need permission — they need an excuse to stay in the comfortable, unsuccessful version of their life."},
+          {l:"D", t:"The partner is a stand-in for 'this would make me a different kind of person,' and that's the real hesitation."},
+          {l:"A", t:"They're not ready to tell their partner because they're ashamed of needing outside help to fix this."},
+          {l:"B", t:"They want someone else to share the blame if this turns out to be the wrong decision."}
+        ]
+      },
+      {
+        text: "\"I tried something like this before and it didn't really work.\" Your gut read?",
+        options: [
+          {l:"D", t:"They're not describing a bad program — they're describing a version of themselves they don't want to be again."},
+          {l:"A", t:"Underneath the complaint is embarrassment about having already tried and failed once, in front of people."},
+          {l:"B", t:"That one bad experience taught them this kind of decision can blow up on them — and they're protecting against a repeat."},
+          {l:"C", t:"They're half-hoping this won't work either, because actually solving it would raise the bar on them permanently."}
+        ]
+      },
+      {
+        text: "They've said yes to everything you've pitched... then go quiet right before signing. Your gut read?",
+        options: [
+          {l:"A", t:"Something about actually signing is bringing up shame they could dodge while it was still hypothetical."},
+          {l:"B", t:"It was easy to say yes in theory. Committing on paper makes the risk of failing suddenly real."},
+          {l:"C", t:"This is the moment it stops being a nice idea and starts being a real commitment to change — and that's what stalled them."},
+          {l:"D", t:"Right before the signature is exactly when 'who I'd be if I do this' stops being abstract."}
+        ]
+      },
+      {
+        text: "\"I'm not sure I'm ready for this yet\" — no further explanation. Your gut read?",
+        options: [
+          {l:"B", t:"They're not stalling on logistics — they're scared of failing at this specific thing, right now, visibly."},
+          {l:"C", t:"'Not ready' often means 'ready for what happens if it works,' and they're not there yet."},
+          {l:"D", t:"They can feel this would change who they are, and no amount of readiness fixes that discomfort."},
+          {l:"A", t:"Somewhere under 'not ready' is a quiet embarrassment about even being in this position at their age or stage."}
+        ]
+      },
+      {
+        text: "A warm, enthusiastic prospect suddenly starts picking apart small details of the contract. Your gut read?",
+        options: [
+          {l:"C", t:"The closer this gets to real, the more they need a reason to slow it down before it actually works."},
+          {l:"D", t:"Nitpicking the fine print is easier than admitting the real issue: this makes them someone new."},
+          {l:"A", t:"Getting granular about details is a face-saving way to stall without admitting what's really worrying them."},
+          {l:"B", t:"They're hunting for the flaw that will justify not risking a decision they can't walk back."}
+        ]
+      },
+      {
+        text: "Looking back at your own sales conversations, the objection that trips you up most is...",
+        options: [
+          {l:"D", t:"\"I need to talk to my partner/team\" — I never push on what that's really protecting."},
+          {l:"A", t:"Price objections — I back off too fast instead of checking for the shame sitting underneath them."},
+          {l:"B", t:"\"I need to think about it\" — I treat it as logistics when it's often fear of a bad call."},
+          {l:"C", t:"Sudden hesitation right before someone says yes — I don't clock that fear of success looks just like doubt."}
+        ]
+      }
+    ],
+    results: {
+      A: {
+        tag: "Your instinct",
+        title: "The Shame Reader",
+        desc: "You're the one who clocks shame before anyone else does — the embarrassment under \"it's too expensive,\" the silence under a prospect who seemed all in and then vanished. You're usually right more often than you think. Your risk: reaching for shame as the answer even when the real block is something else entirely — fear of failure dressed up as a budget problem, or fear of success wearing a shy face.",
+        nudge: "<strong>This is exactly the territory the upcoming book The Objection Behind the Objection digs into</strong> — treating objections as symptoms with distinct psychological causes instead of one blanket read. If shame is your default diagnosis, the book's differential-diagnosis method will sharpen you on the other causes you might be flattening into it."
+      },
+      B: {
+        tag: "Your instinct",
+        title: "The Risk Reader",
+        desc: "You hear \"I need to think about it\" and go straight to what's underneath it most often: fear of making the wrong call, fear of a decision they can't undo. You're tuned to protect people from their own worst-case thinking. Your risk: treating every stall as risk-aversion when some of it is actually shame, or the much quieter fear of what happens if the thing actually works.",
+        nudge: "<strong>This is exactly the territory the upcoming book The Objection Behind the Objection digs into</strong> — chapter-by-chapter differential diagnosis for the objections you hear every week. Worth a look if your gut always lands on \"they're scared of being wrong\" and you want to catch the cases where it isn't that at all."
+      },
+      C: {
+        tag: "Your instinct",
+        title: "The Success Reader",
+        desc: "You catch something most sellers miss entirely: that hesitation right before a yes can be fear of success, not fear of failure. You notice when someone seems to be looking for a reason to stay exactly where they are. Your risk: seeing fear of success everywhere, including in plain old fear of failure or garden-variety shame, because once you've learned to spot it, it's tempting to find it in everything.",
+        nudge: "<strong>This is exactly the territory the upcoming book The Objection Behind the Objection digs into</strong> — fear of success gets its own differential diagnosis, because it so often masquerades as simple doubt or stalling. Worth a look if you already sense this pattern but don't yet have language that separates it cleanly from the others."
+      },
+      D: {
+        tag: "Your instinct",
+        title: "The Identity Reader",
+        desc: "You hear \"I need to talk to my partner\" or \"I tried something like this before\" and go straight for what's actually underneath: who this person would have to become to say yes. You clock identity threat before anyone else in the room does. Your risk: assuming every deflection is about identity when some people genuinely just need to check a budget with a partner, no deeper story required.",
+        nudge: "<strong>This is exactly the territory the upcoming book The Objection Behind the Objection digs into</strong> — identity threat is one of the most-missed causes in the book's own diagnostic model, precisely because it hides behind such ordinary-sounding lines. Worth a look if you want the discovery questions that tell a real logistical check-in apart from an identity-protecting shield."
+      }
+    }
+  },
+  nl: {
+    title: "Wat hoor jij écht als een prospect 'nee' zegt?",
+    subtitle: "Acht echte momenten uit verkoopgesprekken. Geen goed of fout — alleen welke onderliggende angst jij als eerste herkent.",
+    backLabel: "terug",
+    restartLabel: "Nog eens doen",
+    landingP1: "Elke verkoper hoort uiteindelijk dezelfde paar zinnen: \"Ik moet er nog even over nadenken.\" \"Het is te duur.\" \"Ik moet het met mijn partner overleggen.\" De meeste verkopers reageren op de woorden. Weinigen merken dat diezelfde zin vijf heel verschillende dingen kan betekenen, afhankelijk van waar die persoon écht bang voor is.",
+    landingP2: "Beantwoord acht echte momenten uit verkoopgesprekken en ontdek welke onderliggende angst jij instinctief het eerst herkent — en welke je het vaakst mist.",
+    bookChip1: "📖 The Objection Behind the Objection",
+    bookChip2: "🎯 Voor coaches, consultants & course creators",
+    startLabel: "Start de quiz →",
+    byline: "Een korte diagnostische oefening van Bart Schaap, gebaseerd op zijn achtergrond in psychotherapie en verkooppsychologie.",
+    printLabel: "Print mijn resultaat",
+    questionCount: n => `Vraag ${n} van 8`,
+    questions: [
+      {
+        text: "Een prospect zegt \"ik moet er nog even over nadenken\" vlak nadat je al hun vragen hebt beantwoord. Wat is je eerste ingeving?",
+        options: [
+          {l:"A", t:"Ze zijn niet in verwarring — ze schamen zich om toe te geven dat dit nu misschien te groot voor hen is."},
+          {l:"B", t:"Ze zijn bang om de verkeerde keuze te maken en vast te zitten aan een besluit dat ze niet kunnen terugdraaien."},
+          {l:"C", t:"Diep van binnen zijn ze bang voor wat er gebeurt als dit echt werkt en ze geen excuses meer hebben."},
+          {l:"D", t:"Ja zeggen zou betekenen dat ze iemand worden die dit serieus neemt — en dat is het beangstigende deel, niet de prijs."}
+        ]
+      },
+      {
+        text: "Een prospect die duidelijk goed verdient, schrikt hard terug van een prijs van €3.000 — de toon verandert, ze worden stil. Wat is je eerste ingeving?",
+        options: [
+          {l:"B", t:"Geld is niet het echte probleem — ze zijn doodsbang om het uit te geven en er niets voor terug te krijgen."},
+          {l:"C", t:"Ze kunnen dit makkelijk betalen — de stilte gaat over wat er gebeurt op de dag dat het echt werkt."},
+          {l:"D", t:"Het bedrag is alleen het excuus. Dit uitgeven betekent toegeven dat ze nu een groter spel spelen."},
+          {l:"A", t:"De reactie is te groot voor het bedrag. Ergens daarin schuilt schaamte over het feit dat ze dit nodig hebben."}
+        ]
+      },
+      {
+        text: "\"Ik moet het eerst met mijn partner overleggen\" — maar iets in de manier waarop ze dat zeggen voelt niet kloppen. Wat is je eerste ingeving?",
+        options: [
+          {l:"C", t:"Ze hebben geen toestemming nodig — ze hebben een excuus nodig om in de comfortabele, niet-succesvolle versie van hun leven te blijven."},
+          {l:"D", t:"De partner is een stand-in voor 'dit zou me een ander soort persoon maken,' en dat is de echte aarzeling."},
+          {l:"A", t:"Ze zijn nog niet klaar om het aan hun partner te vertellen, omdat ze zich schamen dat ze hulp van buiten nodig hebben om dit op te lossen."},
+          {l:"B", t:"Ze willen dat iemand anders meebeslist, zodat de schuld gedeeld wordt als dit de verkeerde keuze blijkt te zijn."}
+        ]
+      },
+      {
+        text: "\"Ik heb al eens iets soortgelijks geprobeerd en dat werkte niet echt.\" Wat is je eerste ingeving?",
+        options: [
+          {l:"D", t:"Ze beschrijven geen slecht programma — ze beschrijven een versie van zichzelf die ze niet opnieuw willen zijn."},
+          {l:"A", t:"Onder de klacht schuilt schaamte over het feit dat ze het al eens hebben geprobeerd en gefaald, in het zicht van anderen."},
+          {l:"B", t:"Die ene slechte ervaring leerde hen dat dit soort beslissingen fout kan gaan — en ze beschermen zich tegen een herhaling."},
+          {l:"C", t:"Ze hopen half dat dit ook niet werkt, want als het dit keer wél werkt, ligt de lat voor altijd hoger."}
+        ]
+      },
+      {
+        text: "Ze hebben op alles ja gezegd wat je hebt voorgesteld... en worden dan stil vlak voor het tekenen. Wat is je eerste ingeving?",
+        options: [
+          {l:"A", t:"Iets in het daadwerkelijk tekenen roept schaamte op die ze konden ontlopen zolang het nog hypothetisch was."},
+          {l:"B", t:"Ja zeggen in theorie was makkelijk. Iets op papier vastleggen maakt het risico om te falen plotseling echt."},
+          {l:"C", t:"Dit is het moment waarop het stopt een leuk idee te zijn en een echte verandering wordt — en dát hield hen tegen."},
+          {l:"D", t:"Vlak voor de handtekening is precies het moment waarop 'wie ik zou zijn als ik dit doe' stopt abstract te zijn."}
+        ]
+      },
+      {
+        text: "\"Ik weet niet of ik hier al klaar voor ben\" — zonder verdere uitleg. Wat is je eerste ingeving?",
+        options: [
+          {l:"B", t:"Ze stellen het niet uit vanwege logistiek — ze zijn bang om precies op dit, nu, zichtbaar te falen."},
+          {l:"C", t:"'Niet klaar' betekent vaak 'niet klaar voor wat er gebeurt als het werkt,' en daar zijn ze nog niet."},
+          {l:"D", t:"Ze voelen dat dit hen zou veranderen, en geen hoeveelheid 'klaar zijn' verhelpt dat ongemak."},
+          {l:"A", t:"Onder 'niet klaar' schuilt vaak een stille schaamte over het feit dat ze op hun leeftijd of in hun fase hier nog mee worstelen."}
+        ]
+      },
+      {
+        text: "Een warme, enthousiaste prospect begint plotseling kleine details van het contract uit te pluizen. Wat is je eerste ingeving?",
+        options: [
+          {l:"C", t:"Hoe dichterbij dit echt wordt, hoe meer ze een reden nodig hebben om het te vertragen voordat het echt gaat werken."},
+          {l:"D", t:"Muggenziften over kleine lettertjes is makkelijker dan het echte probleem toegeven: dit maakt hen iemand nieuws."},
+          {l:"A", t:"Inzoomen op details is een manier om te vertragen zonder gezichtsverlies, zonder toe te geven wat hen écht zorgen maakt."},
+          {l:"B", t:"Ze zoeken naar het gebrek dat rechtvaardigt waarom ze een onomkeerbare beslissing niet moeten nemen."}
+        ]
+      },
+      {
+        text: "Als je terugkijkt op je eigen verkoopgesprekken, is de objectie waar jij het vaakst over struikelt...",
+        options: [
+          {l:"D", t:"\"Ik moet het overleggen met mijn partner/team\" — ik ga nooit door op wat dat eigenlijk beschermt."},
+          {l:"A", t:"Prijsbezwaren — ik trek me te snel terug in plaats van te checken of er schaamte onder zit."},
+          {l:"B", t:"\"Ik moet er nog over nadenken\" — ik behandel het als logistiek, terwijl het vaak angst voor een verkeerde keuze is."},
+          {l:"C", t:"Plotselinge aarzeling vlak voordat iemand ja zegt — ik herken niet dat angst voor succes precies op twijfel lijkt."}
+        ]
+      }
+    ],
+    results: {
+      A: {
+        tag: "Jouw instinct",
+        title: "De Schaamte-lezer",
+        desc: "Jij bent degene die schaamte eerder herkent dan de meeste anderen — de gêne onder \"het is te duur,\" de stilte onder een prospect die eerst all-in leek en toen verdween. Je hebt het vaker bij het juiste eind dan je denkt. Je risico: schaamte als dé verklaring zien, ook als het echte blok iets anders is — angst om te falen vermomd als budgetprobleem, of angst voor succes met een verlegen gezicht.",
+        nudge: "<strong>Dit is precies het terrein waar het aankomende boek The Objection Behind the Objection op ingaat</strong> — objecties behandelen als symptomen met verschillende psychologische oorzaken, in plaats van één standaardverklaring. Als schaamte je standaarddiagnose is, scherpt de differentiaaldiagnose-methode van het boek je aan op de andere oorzaken die je er misschien onterecht onder vangt."
+      },
+      B: {
+        tag: "Jouw instinct",
+        title: "De Risico-lezer",
+        desc: "Je hoort \"ik moet er nog over nadenken\" en gaat meteen naar wat er meestal onder zit: angst om de verkeerde keuze te maken, angst voor een besluit dat niet terug te draaien is. Je bent erop afgesteld mensen te beschermen tegen hun eigen worst-case-scenario. Je risico: elk uitstel zien als risicomijding, terwijl een deel ervan eigenlijk schaamte is, of de veel stillere angst voor wat er gebeurt als het wél werkt.",
+        nudge: "<strong>Dit is precies het terrein waar het aankomende boek The Objection Behind the Objection op ingaat</strong> — hoofdstuk voor hoofdstuk differentiaaldiagnose voor de objecties die je elke week hoort. De moeite waard als jouw instinct altijd uitkomt op \"ze zijn bang om het mis te hebben\" en je de gevallen wilt opvangen waarin dat niet zo is."
+      },
+      C: {
+        tag: "Jouw instinct",
+        title: "De Succes-lezer",
+        desc: "Jij ziet iets wat de meeste verkopers compleet missen: dat aarzeling vlak voor een ja ook angst voor succes kan zijn, niet angst om te falen. Je merkt het wanneer iemand lijkt te zoeken naar een reden om precies te blijven waar ze zijn. Je risico: angst voor succes overal zien, ook in gewone faalangst of doodordinaire schaamte, omdat je eenmaal geleerd hebt het te herkennen en dan de verleiding voelt om het overal te vinden.",
+        nudge: "<strong>Dit is precies het terrein waar het aankomende boek The Objection Behind the Objection op ingaat</strong> — angst voor succes krijgt zijn eigen differentiaaldiagnose, juist omdat het zich zo vaak vermomt als gewone twijfel of uitstel. De moeite waard als je dit patroon al aanvoelt, maar nog geen taal hebt om het scherp te onderscheiden van de andere oorzaken."
+      },
+      D: {
+        tag: "Jouw instinct",
+        title: "De Identiteits-lezer",
+        desc: "Je hoort \"ik moet het overleggen met mijn partner\" of \"ik heb dit al eens geprobeerd\" en gaat meteen naar de echte vraag: wie zou deze persoon moeten worden om ja te zeggen? Jij herkent identiteitsdreiging eerder dan wie dan ook in de kamer. Je risico: elke ontwijking zien als een identiteitskwestie, terwijl sommige mensen gewoon echt even een budget met hun partner moeten afstemmen, zonder dieper verhaal.",
+        nudge: "<strong>Dit is precies het terrein waar het aankomende boek The Objection Behind the Objection op ingaat</strong> — identiteitsdreiging is een van de meest over het hoofd geziene oorzaken in het eigen diagnostische model van het boek, precies omdat het zich verschuilt achter zulke gewoon klinkende zinnen. De moeite waard als je de verdiepingsvragen wilt die een echte logistieke check onderscheiden van een identiteitsbeschermend schild."
+      }
+    }
+  }
+};
+
+let lang = "en";
+let current = 0;
+let answers = [];
+let screen = "landing";
+
+function setLang(l) {
+  lang = l;
+  document.getElementById("lang-en").classList.toggle("active", l === "en");
+  document.getElementById("lang-nl").classList.toggle("active", l === "nl");
+  render();
+}
+
+function startQuiz() {
+  screen = "quiz";
+  current = 0;
+  answers = [];
+  document.getElementById("landing-card").classList.add("hidden");
+  document.getElementById("progress-wrap").classList.remove("hidden");
+  render();
+}
+
+function render() {
+  const c = content[lang];
+  document.getElementById("title").textContent = c.title;
+  document.getElementById("subtitle").textContent = c.subtitle;
+  document.getElementById("back-label").textContent = c.backLabel;
+  document.getElementById("landing-p1").textContent = c.landingP1;
+  document.getElementById("landing-p2").textContent = c.landingP2;
+  document.getElementById("book-chip-1").textContent = c.bookChip1;
+  document.getElementById("book-chip-2").textContent = c.bookChip2;
+  document.getElementById("start-btn").textContent = c.startLabel;
+  document.getElementById("byline").textContent = c.byline;
+
+  if (screen === "landing") {
+    return;
+  }
+
+  if (current >= c.questions.length) {
+    showResult();
+    return;
+  }
+
+  document.getElementById("quiz-card").classList.remove("hidden");
+  document.getElementById("result-card").classList.add("hidden");
+
+  const q = c.questions[current];
+  document.getElementById("q-count").textContent = c.questionCount(current + 1);
+  document.getElementById("q-text").textContent = q.text;
+  document.getElementById("progress-bar").style.width = ((current) / c.questions.length * 100) + "%";
+
+  const optsDiv = document.getElementById("q-options");
+  optsDiv.innerHTML = "";
+  q.options.forEach(opt => {
+    const btn = document.createElement("button");
+    btn.className = "option";
+    btn.textContent = opt.t;
+    btn.onclick = () => selectAnswer(opt.l);
+    optsDiv.appendChild(btn);
+  });
+
+  document.getElementById("btn-back").disabled = current === 0;
+}
+
+function selectAnswer(letter) {
+  answers[current] = letter;
+  current++;
+  render();
+}
+
+function goBack() {
+  if (current > 0) {
+    current--;
+    render();
+  }
+}
+
+function showResult() {
+  const c = content[lang];
+  document.getElementById("quiz-card").classList.add("hidden");
+  document.getElementById("result-card").classList.remove("hidden");
+  document.getElementById("progress-bar").style.width = "100%";
+
+  const tally = { A: 0, B: 0, C: 0, D: 0 };
+  answers.forEach(a => tally[a]++);
+  let winner = "A";
+  let max = -1;
+  ["A","B","C","D"].forEach(k => {
+    if (tally[k] > max) { max = tally[k]; winner = k; }
+  });
+
+  const r = c.results[winner];
+  document.getElementById("result-tag").textContent = r.tag;
+  document.getElementById("result-title").textContent = r.title;
+  document.getElementById("result-desc").textContent = r.desc;
+  document.getElementById("result-nudge").innerHTML = r.nudge;
+  document.getElementById("restart-btn").textContent = c.restartLabel;
+  document.getElementById("print-btn").textContent = c.printLabel;
+  document.getElementById("print-header").textContent = c.title;
+  document.getElementById("print-byline").textContent = c.byline;
+}
+
+function restart() {
+  current = 0;
+  answers = [];
+  render();
+}
+
+render();
+</script>
+
+</body>
+</html>

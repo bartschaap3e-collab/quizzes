@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Are You Running Change Like an Announcement, or Like a Campaign?</title>
+<style>
+  :root {
+    --cream: #FAF6EF;
+    --ink: #2B2420;
+    --accent: #A87D1F;
+    --accent-soft: #E6D3A3;
+    --line: #F0E6CC;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--cream);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    line-height: 1.55;
+  }
+  .wrap {
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 48px 24px 80px;
+  }
+  h1, h2 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-weight: normal;
+    line-height: 1.25;
+  }
+  h1 { font-size: 28px; margin: 0 0 8px; }
+  h2 { font-size: 22px; margin: 0 0 16px; }
+  .subtitle {
+    color: #6b6258;
+    font-size: 15px;
+    margin: 0 0 36px;
+  }
+  .lang-toggle-row {
+    display: flex;
+    justify-content: flex-end;
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 20px 24px 0;
+  }
+  .lang-toggle {
+    font-size: 14px;
+    display: inline-flex;
+    gap: 4px;
+    background: var(--cream);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    padding: 4px;
+  }
+  .lang-toggle button {
+    background: none;
+    border: none;
+    color: var(--ink);
+    padding: 8px 18px;
+    border-radius: 16px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .lang-toggle button.active {
+    background: var(--accent);
+    color: #fff;
+  }
+  .progress {
+    height: 4px;
+    background: var(--line);
+    border-radius: 2px;
+    overflow: hidden;
+    margin-bottom: 32px;
+  }
+  .progress-bar {
+    height: 100%;
+    background: var(--accent);
+    width: 12.5%;
+    transition: width 0.3s ease;
+  }
+  .card {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 32px 28px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+  }
+  .q-count {
+    font-size: 13px;
+    color: var(--accent);
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  .options {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 24px;
+  }
+  .option {
+    text-align: left;
+    background: var(--cream);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 14px 16px;
+    font-size: 15px;
+    cursor: pointer;
+    color: var(--ink);
+    transition: border-color 0.15s, background 0.15s;
+  }
+  .option:hover {
+    border-color: var(--accent-soft);
+    background: #fff;
+  }
+  .nav {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 24px;
+    font-size: 14px;
+  }
+  .nav button {
+    background: none;
+    border: none;
+    color: #8a8178;
+    cursor: pointer;
+    font-size: 14px;
+    padding: 4px 0;
+  }
+  .nav button:disabled {
+    opacity: 0;
+    cursor: default;
+  }
+  .result-tag {
+    display: inline-block;
+    font-size: 13px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+  .result-desc {
+    font-size: 16px;
+    margin-bottom: 24px;
+  }
+  .book-nudge {
+    background: var(--cream);
+    border-left: 3px solid var(--accent);
+    padding: 16px 18px;
+    border-radius: 0 10px 10px 0;
+    font-size: 14px;
+    color: #4a4339;
+  }
+  .book-nudge strong {
+    color: var(--ink);
+  }
+  .restart {
+    margin-top: 28px;
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    padding: 12px 22px;
+    border-radius: 10px;
+    font-size: 14px;
+    cursor: pointer;
+  }
+  .restart:hover { opacity: 0.9; }
+  .hidden { display: none; }
+  .landing-copy {
+    font-size: 16px;
+    margin: 0 0 20px;
+  }
+  .landing-copy:last-of-type { margin-bottom: 28px; }
+  .book-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 28px;
+  }
+  .book-chip {
+    font-size: 13px;
+    background: var(--cream);
+    border: 1px solid var(--line);
+    padding: 8px 14px;
+    border-radius: 8px;
+    color: #4a4339;
+  }
+  .start-btn {
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    padding: 14px 26px;
+    border-radius: 10px;
+    font-size: 15px;
+    cursor: pointer;
+  }
+  .start-btn:hover { opacity: 0.9; }
+  .byline {
+    font-size: 13px;
+    color: #8a8178;
+    margin-top: 24px;
+  }
+  .print-btn {
+    margin-top: 28px;
+    margin-right: 10px;
+    background: #fff;
+    color: var(--accent);
+    border: 1px solid var(--accent);
+    padding: 12px 22px;
+    border-radius: 10px;
+    font-size: 14px;
+    cursor: pointer;
+  }
+  .print-btn:hover { background: var(--cream); }
+  .print-only { display: none; }
+  @media print {
+    .lang-toggle-row, #progress-wrap, #landing-card, #quiz-card, .print-btn, .restart { display: none !important; }
+    body { background: #fff; }
+    .wrap { padding: 20px; max-width: 100%; }
+    .card { border: none; box-shadow: none; padding: 0; }
+    .print-only { display: block; }
+    .print-header {
+      font-size: 13px;
+      color: #6b6258;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 4px;
+    }
+    .print-byline {
+      margin-top: 24px;
+      font-size: 12px;
+      color: #6b6258;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="lang-toggle-row">
+<div class="lang-toggle">
+  <button id="lang-en" class="active" onclick="setLang('en')">EN</button>
+  <button id="lang-nl" onclick="setLang('nl')">NL</button>
+</div>
+</div>
+
+<div class="wrap">
+  <h1 id="title"></h1>
+  <p class="subtitle" id="subtitle"></p>
+
+  <div class="card" id="landing-card">
+    <p class="landing-copy" id="landing-p1"></p>
+    <p class="landing-copy" id="landing-p2"></p>
+    <div class="book-row">
+      <span class="book-chip" id="book-chip-1"></span>
+      <span class="book-chip" id="book-chip-2"></span>
+    </div>
+    <button class="start-btn" id="start-btn" onclick="startQuiz()"></button>
+    <p class="byline" id="byline"></p>
+  </div>
+
+  <div class="progress hidden" id="progress-wrap"><div class="progress-bar" id="progress-bar"></div></div>
+
+  <div class="card hidden" id="quiz-card">
+    <div class="q-count" id="q-count"></div>
+    <h2 id="q-text"></h2>
+    <div class="options" id="q-options"></div>
+    <div class="nav">
+      <button id="btn-back" onclick="goBack()">&larr; <span id="back-label"></span></button>
+      <span></span>
+    </div>
+  </div>
+
+  <div class="card hidden" id="result-card">
+    <p class="print-only print-header" id="print-header"></p>
+    <div class="result-tag" id="result-tag"></div>
+    <h2 id="result-title"></h2>
+    <p class="result-desc" id="result-desc"></p>
+    <div class="book-nudge" id="result-nudge"></div>
+    <button class="restart" id="restart-btn" onclick="restart()"></button>
+    <button class="print-btn" id="print-btn" onclick="window.print()"></button>
+    <p class="print-only print-byline" id="print-byline"></p>
+  </div>
+</div>
+
+<script>
+const content = {
+  en: {
+    title: "Are You Running Change Like an Announcement, or Like a Campaign?",
+    subtitle: "Eight real moments from leading change. No right answers — just how you're actually running it right now.",
+    backLabel: "back",
+    restartLabel: "Take it again",
+    landingP1: "Every change initiative dies the same way a weak ad campaign dies: a great memo, a crisp town hall, a new values poster — said once, well, and then abandoned. Advertisers learned the expensive way that reach without frequency doesn't change minds. Most change leaders never learned that lesson at all.",
+    landingP2: "Answer eight real scenarios from reorgs, strategy rollouts, culture shifts, and mergers, and find out which of four approaches you default to — plus where it lines up with the thinking behind the upcoming book Say It Again.",
+    bookChip1: "📖 Say It Again (in progress)",
+    bookChip2: "📣 What advertising knows about change that your town hall doesn't",
+    startLabel: "Start the quiz →",
+    byline: "A short exercise from Bart Schaap, drawing on the ideas behind his upcoming book Say It Again — what advertising's rule of seven means for leading organizational change.",
+    printLabel: "Print my result",
+    questionCount: n => `Question ${n} of 8`,
+    questions: [
+      {
+        text: "You just announced a reorg in an all-hands meeting. The deck was sharp, the Q&A went well. What's your next move?",
+        options: [
+          {l:"A", t:"Move on — it's been announced, people will find their footing."},
+          {l:"B", t:"Send a follow-up email from leadership summarizing the same message once more."},
+          {l:"C", t:"Make another pass on the FAQ doc so every possible question is answered perfectly."},
+          {l:"D", t:"Plan a cadence of follow-ups across team meetings, 1:1s, and written updates over the next month."}
+        ]
+      },
+      {
+        text: "Leadership rolled out a new three-year strategy. Six weeks later, half the org still can't explain it in their own words. Your instinct is to...",
+        options: [
+          {l:"B", t:"Resend the strategy deck, maybe with a reminder banner."},
+          {l:"C", t:"Rewrite the one-pager until the wording is airtight."},
+          {l:"D", t:"Get managers repeating it in different words, in different settings, on a schedule."},
+          {l:"A", t:"Trust it'll sink in — it was explained clearly the first time."}
+        ]
+      },
+      {
+        text: "You're trying to shift the team's culture toward more open feedback. It's been a month since you introduced the idea. You...",
+        options: [
+          {l:"C", t:"Polish the new 'feedback values' poster until it's something people will actually want on the wall."},
+          {l:"D", t:"Keep surfacing it in different forms — retros, 1:1s, visible recognition — on purpose, not just when it comes up."},
+          {l:"A", t:"Figure the message landed at the kickoff; people know what's expected now."},
+          {l:"B", t:"Keep referencing it, but mostly through the same monthly newsletter."}
+        ]
+      },
+      {
+        text: "Two companies just merged and you need the combined team to believe in the new structure, not just comply with it. You...",
+        options: [
+          {l:"D", t:"Build a deliberate, varied communication plan — town halls, team leads, written FAQs, symbols — spread over months."},
+          {l:"A", t:"Assume the welcome announcement, delivered well, already did the job."},
+          {l:"B", t:"Keep sending the same combined org chart around whenever someone asks."},
+          {l:"C", t:"Spend most of your energy getting the merger announcement itself exactly right."}
+        ]
+      },
+      {
+        text: "A new manager is taking over a team mid-change. Employees are unsettled about what's changing day-to-day. You...",
+        options: [
+          {l:"A", t:"Figure the transition memo covered it; no need to over-explain."},
+          {l:"B", t:"Keep sending the same 'what's changing' email whenever someone asks."},
+          {l:"C", t:"Spend real time getting one definitive FAQ document perfect."},
+          {l:"D", t:"Have the new manager repeat the same core message in 1:1s, stand-ups, and in writing, on a cadence."}
+        ]
+      },
+      {
+        text: "You're introducing new company values meant to actually change behavior, not just decorate the walls. Your plan is to...",
+        options: [
+          {l:"B", t:"Mention them regularly, but mainly in the same all-hands recap email."},
+          {l:"C", t:"Spend weeks wordsmithing the values statement until it's quotable."},
+          {l:"D", t:"Build them into recognition, hiring, 1:1s, and meetings — repeated differently across each."},
+          {l:"A", t:"Launch them well once and trust people to live them going forward."}
+        ]
+      },
+      {
+        text: "A well-liked exec is leaving and you need the org to trust the new leadership without panicking. You...",
+        options: [
+          {l:"C", t:"Focus mainly on getting the transition announcement message exactly right."},
+          {l:"D", t:"Plan repeated touchpoints — leadership Q&As, team-level conversations, written updates — over the following weeks."},
+          {l:"A", t:"Send the announcement, answer a few questions, and consider it handled."},
+          {l:"B", t:"Keep the same reassurance line going out, mostly through one recurring email update."}
+        ]
+      },
+      {
+        text: "Looking back at a change effort that didn't fully stick, what usually turns out to be true?",
+        options: [
+          {l:"D", t:"You varied the message and the channel on purpose, and it mostly held."},
+          {l:"A", t:"You said it once, clearly, and assumed that was enough."},
+          {l:"B", t:"You kept repeating it, but only ever through the same one channel."},
+          {l:"C", t:"You spent most of your energy perfecting the message instead of spreading it."}
+        ]
+      }
+    ],
+    results: {
+      A: {
+        tag: "Your default",
+        title: "The Announcer",
+        desc: "You say it once, you say it well, and you move on — trusting that a clear message, delivered properly, has done its job. The problem isn't clarity. It's that you're treating change like a legal notice instead of a campaign: said, filed, done. Your risk: assuming the room understood just because you understood, and finding out six months later that almost nothing actually changed.",
+        nudge: "This is exactly the territory the upcoming book <strong>Say It Again</strong> digs into — starting with the chapter on why leaders under-repeat on purpose, the \"curse of knowledge\" that makes a message you already believe feel finished the moment you've said it once."
+      },
+      B: {
+        tag: "Your default",
+        title: "The One-Channel Repeater",
+        desc: "You already know repetition matters — you don't stop at one announcement. But you keep running the same message through the same channel, over and over, until it stops registering as anything at all. People aren't ignoring you out of resistance; they're tuning out from wear-out, the same way an audience tunes out a jingle it's heard too many times in a row.",
+        nudge: "This is exactly the territory the upcoming book <strong>Say It Again</strong> digs into — the chapter on rotating the format of a message, not just repeating the words, so the same core idea keeps landing as fresh instead of fading into background noise."
+      },
+      C: {
+        tag: "Your default",
+        title: "The Over-Polisher",
+        desc: "You pour real care into getting the message right — the wording, the framing, the one slide that nails it. That instinct isn't wrong; it's just aimed at the wrong half of the problem. A perfect message heard once consistently loses to a mediocre message heard seven times, and every hour spent polishing is an hour not spent distributing.",
+        nudge: "This is exactly the territory the upcoming book <strong>Say It Again</strong> digs into — the chapter on reach versus frequency, written for people who assume the fix for a change that didn't stick is a better message, when it's almost always more exposure to the one they already had."
+      },
+      D: {
+        tag: "Your default",
+        title: "The Campaign Runner",
+        desc: "You already run change the way advertisers run a campaign — varying the format, spreading it across channels, and planning for repetition instead of apologizing for it. You treat belief as something built over weeks, not declared in a single meeting. Your risk is mostly fatigue: a campaign this deliberate takes real, budgeted attention, and it's tempting to let the cadence slip once the initial rollout feels \"done.\"",
+        nudge: "This is exactly the territory the upcoming book <strong>Say It Again</strong> digs into — the closing chapters on budgeting repetition like media spend, and treating a change campaign as something that never fully ends, just drops to a maintenance cadence."
+      }
+    }
+  },
+  nl: {
+    title: "Leid jij verandering als een aankondiging, of als een campagne?",
+    subtitle: "Acht herkenbare momenten uit het leiden van verandering. Geen goed of fout — alleen hoe je het nu echt aanpakt.",
+    backLabel: "terug",
+    restartLabel: "Nog eens doen",
+    landingP1: "Elk veranderingstraject gaat ten onder op dezelfde manier als een zwakke reclamecampagne: een sterke memo, een scherpe town hall, een nieuwe poster met kernwaarden — één keer goed gezegd, en dan niets meer. Adverteerders leerden op de harde, dure manier dat bereik zonder herhaling niemand van gedachten laat veranderen. De meeste veranderleiders hebben die les nooit geleerd.",
+    landingP2: "Beantwoord acht herkenbare scenario's uit reorganisaties, strategie-uitrol, cultuurverandering en fusies, en ontdek op welke van vier stijlen jij standaard terugvalt — en waar dat aansluit bij het gedachtegoed achter het aankomende boek Say It Again.",
+    bookChip1: "📖 Say It Again (in ontwikkeling)",
+    bookChip2: "📣 Wat reclame weet over verandering dat jouw town hall niet weet",
+    startLabel: "Start de quiz →",
+    byline: "Een korte oefening van Bart Schaap, gebaseerd op het gedachtegoed achter zijn aankomende boek Say It Again — wat de 'rule of seven' uit de reclamewereld betekent voor het leiden van organisatieverandering.",
+    printLabel: "Print mijn resultaat",
+    questionCount: n => `Vraag ${n} van 8`,
+    questions: [
+      {
+        text: "Je hebt net een reorganisatie aangekondigd tijdens een town hall. De presentatie zat goed in elkaar, de vragen gingen prima. Wat doe je als eerste?",
+        options: [
+          {l:"A", t:"Verder gaan — het is aangekondigd, mensen vinden vanzelf hun weg."},
+          {l:"B", t:"Een vervolgmail vanuit de leiding sturen die dezelfde boodschap nog eens samenvat."},
+          {l:"C", t:"Nog een slag maken op het FAQ-document zodat elke mogelijke vraag perfect beantwoord is."},
+          {l:"D", t:"Een ritme plannen van opvolgmomenten — teamoverleg, 1-op-1's, schriftelijke updates — verspreid over de komende maand."}
+        ]
+      },
+      {
+        text: "De directie heeft net een nieuwe driejarenstrategie uitgerold. Zes weken later kan de helft van de organisatie het nog niet in eigen woorden uitleggen. Je instinct is om...",
+        options: [
+          {l:"B", t:"De strategiepresentatie opnieuw te versturen, misschien met een herinneringsbanner."},
+          {l:"C", t:"Het eenpagers-document te herschrijven tot de formulering waterdicht is."},
+          {l:"D", t:"Managers de strategie in andere woorden en op verschillende momenten te laten herhalen, volgens een vast ritme."},
+          {l:"A", t:"Erop te vertrouwen dat het beklijft — het is de eerste keer al duidelijk uitgelegd."}
+        ]
+      },
+      {
+        text: "Je probeert de teamcultuur te verschuiven naar meer open feedback. Het is een maand geleden dat je het idee introduceerde. Jij...",
+        options: [
+          {l:"C", t:"Polijst de nieuwe 'feedbackwaarden'-poster tot iets dat mensen daadwerkelijk aan de muur willen."},
+          {l:"D", t:"Laat het idee bewust in verschillende vormen terugkomen — retrospectives, 1-op-1's, zichtbare erkenning — niet alleen wanneer het toevallig ter sprake komt."},
+          {l:"A", t:"Gaat ervan uit dat de boodschap bij de kick-off is geland; mensen weten nu wat er verwacht wordt."},
+          {l:"B", t:"Blijft ernaar verwijzen, maar vooral via dezelfde maandelijkse nieuwsbrief."}
+        ]
+      },
+      {
+        text: "Twee bedrijven zijn net gefuseerd en je wilt dat het gecombineerde team in de nieuwe structuur gelooft, niet alleen zich erbij neerlegt. Jij...",
+        options: [
+          {l:"D", t:"Bouwt een bewust, gevarieerd communicatieplan — town halls, teamleads, schriftelijke FAQ's, symbolen — verspreid over maanden."},
+          {l:"A", t:"Gaat ervan uit dat de welkomstaankondiging, goed uitgevoerd, het werk al heeft gedaan."},
+          {l:"B", t:"Blijft hetzelfde gecombineerde organigram rondsturen zodra iemand erom vraagt."},
+          {l:"C", t:"Steekt het meeste van je energie in het perfect krijgen van de fusie-aankondiging zelf."}
+        ]
+      },
+      {
+        text: "Een nieuwe manager neemt een team over midden in een verandertraject. Medewerkers zijn onzeker over wat er dagelijks verandert. Jij...",
+        options: [
+          {l:"A", t:"Gaat ervan uit dat de overdrachtsmemo het al dekte; verder uitleggen is niet nodig."},
+          {l:"B", t:"Blijft dezelfde 'wat verandert er'-mail versturen zodra iemand erom vraagt."},
+          {l:"C", t:"Steekt echt tijd in het perfect krijgen van één definitief FAQ-document."},
+          {l:"D", t:"Laat de nieuwe manager dezelfde kernboodschap herhalen in 1-op-1's, stand-ups en schriftelijk, volgens een vast ritme."}
+        ]
+      },
+      {
+        text: "Je introduceert nieuwe bedrijfswaarden die daadwerkelijk gedrag moeten veranderen, niet alleen de muren versieren. Je plan is om...",
+        options: [
+          {l:"B", t:"Ze regelmatig te noemen, maar vooral in dezelfde town-hall-samenvattingsmail."},
+          {l:"C", t:"Weken te besteden aan het vijlen van de waarden-tekst tot die quotable is."},
+          {l:"D", t:"Ze te verwerken in erkenning, werving, 1-op-1's en vergaderingen — elke keer op een andere manier herhaald."},
+          {l:"A", t:"Ze één keer goed te lanceren en erop te vertrouwen dat mensen ze vanaf nu naleven."}
+        ]
+      },
+      {
+        text: "Een geliefde directeur vertrekt en je wilt dat de organisatie het nieuwe leiderschap vertrouwt zonder in paniek te raken. Jij...",
+        options: [
+          {l:"C", t:"Richt je vooral op het perfect krijgen van de overdrachtsboodschap zelf."},
+          {l:"D", t:"Plant herhaalde contactmomenten — Q&A's met de directie, teamgesprekken, schriftelijke updates — verspreid over de komende weken."},
+          {l:"A", t:"Stuurt de aankondiging, beantwoordt een paar vragen, en beschouwt het als afgehandeld."},
+          {l:"B", t:"Blijft dezelfde geruststellende boodschap versturen, vooral via één terugkerende mailupdate."}
+        ]
+      },
+      {
+        text: "Terugkijkend op een veranderingstraject dat niet volledig beklijfde: wat blijkt meestal waar te zijn?",
+        options: [
+          {l:"D", t:"Je varieerde de boodschap en het kanaal bewust, en het hield grotendeels stand."},
+          {l:"A", t:"Je zei het eenmaal, duidelijk, en nam aan dat dat genoeg was."},
+          {l:"B", t:"Je bleef herhalen, maar altijd via hetzelfde ene kanaal."},
+          {l:"C", t:"Je stak je meeste energie in het perfectioneren van de boodschap in plaats van de verspreiding ervan."}
+        ]
+      }
+    ],
+    results: {
+      A: {
+        tag: "Jouw standaardstijl",
+        title: "De Aankondiger",
+        desc: "Je zegt het eenmaal, je zegt het goed, en je gaat verder — in het vertrouwen dat een heldere boodschap, netjes afgeleverd, haar werk heeft gedaan. Het probleem is niet de helderheid. Het probleem is dat je verandering behandelt als een juridische kennisgeving in plaats van een campagne: gezegd, afgevinkt, klaar. Je risico: aannemen dat de zaal het begreep omdat jij het begreep, en zes maanden later ontdekken dat er bijna niets echt veranderd is.",
+        nudge: "Dit is precies het terrein waar het aankomende boek <strong>Say It Again</strong> induikt — met het hoofdstuk over waarom leiders bewust te weinig herhalen, de \"curse of knowledge\" die een boodschap die jij al gelooft na één keer zeggen al afgerond laat voelen."
+      },
+      B: {
+        tag: "Jouw standaardstijl",
+        title: "De Herhaler Zonder Variatie",
+        desc: "Je weet al dat herhaling belangrijk is — je stopt niet bij één aankondiging. Maar je stuurt dezelfde boodschap steeds via hetzelfde kanaal, keer op keer, tot ze niet meer binnenkomt. Mensen negeren je niet uit weerstand; ze haken af door 'wear-out' — precies zoals een publiek afhaakt bij een jingle die het te vaak achter elkaar heeft gehoord.",
+        nudge: "Dit is precies het terrein waar het aankomende boek <strong>Say It Again</strong> induikt — het hoofdstuk over het roteren van de vorm van een boodschap, niet alleen de woorden herhalen, zodat hetzelfde kernidee steeds opnieuw fris aanvoelt in plaats van weg te zakken in de achtergrond."
+      },
+      C: {
+        tag: "Jouw standaardstijl",
+        title: "De Polijster",
+        desc: "Je steekt echte zorg in het kloppend krijgen van de boodschap — de woordkeuze, het frame, die ene slide die het precies raakt. Dat instinct is niet verkeerd; het richt zich alleen op de verkeerde helft van het probleem. Een perfecte boodschap die eenmaal gehoord wordt, verliest structureel van een middelmatige boodschap die zeven keer gehoord wordt — en elk uur polijsten is een uur dat niet aan verspreiding wordt besteed.",
+        nudge: "Dit is precies het terrein waar het aankomende boek <strong>Say It Again</strong> induikt — het hoofdstuk over bereik versus frequentie, geschreven voor mensen die aannemen dat de oplossing voor een verandering die niet beklijfde een betere boodschap is, terwijl het bijna altijd meer blootstelling aan de boodschap is die ze al hadden."
+      },
+      D: {
+        tag: "Jouw standaardstijl",
+        title: "De Campagneleider",
+        desc: "Jij leidt verandering al zoals adverteerders een campagne leiden — je varieert de vorm, verspreidt de boodschap over kanalen, en plant herhaling in plaats van je ervoor te verontschuldigen. Je behandelt geloof als iets dat over weken wordt opgebouwd, niet uitgeroepen in één vergadering. Je risico zit vooral in vermoeidheid: zo'n bewuste campagne vraagt echte, begrote aandacht, en het is verleidelijk om het tempo te laten zakken zodra de eerste uitrol 'klaar' aanvoelt.",
+        nudge: "Dit is precies het terrein waar het aankomende boek <strong>Say It Again</strong> induikt — de slothoofdstukken over herhaling begroten als mediabudget, en een veranderingscampagne behandelen als iets dat nooit helemaal stopt, maar afschaalt naar een onderhoudsritme."
+      }
+    }
+  }
+};
+
+let lang = "en";
+let current = 0;
+let answers = [];
+let screen = "landing";
+
+function setLang(l) {
+  lang = l;
+  document.getElementById("lang-en").classList.toggle("active", l === "en");
+  document.getElementById("lang-nl").classList.toggle("active", l === "nl");
+  render();
+}
+
+function startQuiz() {
+  screen = "quiz";
+  current = 0;
+  answers = [];
+  document.getElementById("landing-card").classList.add("hidden");
+  document.getElementById("progress-wrap").classList.remove("hidden");
+  render();
+}
+
+function render() {
+  const c = content[lang];
+  document.getElementById("title").textContent = c.title;
+  document.getElementById("subtitle").textContent = c.subtitle;
+  document.getElementById("back-label").textContent = c.backLabel;
+  document.getElementById("landing-p1").textContent = c.landingP1;
+  document.getElementById("landing-p2").textContent = c.landingP2;
+  document.getElementById("book-chip-1").textContent = c.bookChip1;
+  document.getElementById("book-chip-2").textContent = c.bookChip2;
+  document.getElementById("start-btn").textContent = c.startLabel;
+  document.getElementById("byline").textContent = c.byline;
+
+  if (screen === "landing") {
+    return;
+  }
+
+  if (current >= c.questions.length) {
+    showResult();
+    return;
+  }
+
+  document.getElementById("quiz-card").classList.remove("hidden");
+  document.getElementById("result-card").classList.add("hidden");
+
+  const q = c.questions[current];
+  document.getElementById("q-count").textContent = c.questionCount(current + 1);
+  document.getElementById("q-text").textContent = q.text;
+  document.getElementById("progress-bar").style.width = ((current) / c.questions.length * 100) + "%";
+
+  const optsDiv = document.getElementById("q-options");
+  optsDiv.innerHTML = "";
+  q.options.forEach(opt => {
+    const btn = document.createElement("button");
+    btn.className = "option";
+    btn.textContent = opt.t;
+    btn.onclick = () => selectAnswer(opt.l);
+    optsDiv.appendChild(btn);
+  });
+
+  document.getElementById("btn-back").disabled = current === 0;
+}
+
+function selectAnswer(letter) {
+  answers[current] = letter;
+  current++;
+  render();
+}
+
+function goBack() {
+  if (current > 0) {
+    current--;
+    render();
+  }
+}
+
+function showResult() {
+  const c = content[lang];
+  document.getElementById("quiz-card").classList.add("hidden");
+  document.getElementById("result-card").classList.remove("hidden");
+  document.getElementById("progress-bar").style.width = "100%";
+
+  const tally = { A: 0, B: 0, C: 0, D: 0 };
+  answers.forEach(a => tally[a]++);
+  let winner = "A";
+  let max = -1;
+  ["A","B","C","D"].forEach(k => {
+    if (tally[k] > max) { max = tally[k]; winner = k; }
+  });
+
+  const r = c.results[winner];
+  document.getElementById("result-tag").textContent = r.tag;
+  document.getElementById("result-title").textContent = r.title;
+  document.getElementById("result-desc").textContent = r.desc;
+  document.getElementById("result-nudge").innerHTML = r.nudge;
+  document.getElementById("restart-btn").textContent = c.restartLabel;
+  document.getElementById("print-btn").textContent = c.printLabel;
+  document.getElementById("print-header").textContent = c.title;
+  document.getElementById("print-byline").textContent = c.byline;
+}
+
+function restart() {
+  current = 0;
+  answers = [];
+  render();
+}
+
+render();
+</script>
+
+</body>
+</html>
